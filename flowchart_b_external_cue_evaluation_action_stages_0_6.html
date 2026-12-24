@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowchart B: External Cue Evaluation & Coordinated Action (Stages 0–6)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter and Source Serif 4 fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-serif-editorial {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* Flowchart block interactions */
+    .flow-node {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+      cursor: pointer;
+    }
+    .flow-node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.2);
+    }
+    .flow-node.active-node {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 12px 26px -5px rgba(79, 70, 229, 0.34);
+      z-index: 20;
+    }
+    .flow-node.dimmed-node {
+      opacity: 0.42;
+    }
+
+    /* Animated connector paths */
+    .edge-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+    }
+    .edge-path.dimmed-edge {
+      opacity: 0.18;
+    }
+    .edge-path.active-cue {
+      stroke: #4f46e5;
+      stroke-width: 3.4;
+      opacity: 1;
+      stroke-dasharray: 8 6;
+      animation: streamFlow 1.1s linear infinite;
+    }
+    .edge-path.active-ven {
+      stroke: #e11d48;
+      stroke-width: 3.5;
+      opacity: 1;
+      stroke-dasharray: 10 5;
+      animation: streamFlow 0.75s linear infinite;
+    }
+    .edge-path.active-compare {
+      stroke: #d97706;
+      stroke-width: 3.5;
+      opacity: 1;
+      stroke-dasharray: 7 5;
+      animation: streamFlow 1.15s linear infinite;
+    }
+    .edge-path.active-action {
+      stroke: #ea580c;
+      stroke-width: 3.6;
+      opacity: 1;
+      stroke-dasharray: 9 5;
+      animation: streamFlow 1.0s linear infinite;
+    }
+
+    @keyframes streamFlow {
+      from { stroke-dashoffset: 30; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .diagram-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .diagram-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .diagram-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-950">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- Highlighted Objective Note Banner -->
+    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-sm mb-5">
+      <div class="flex items-start gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-extrabold uppercase tracking-wider shrink-0 mt-0.5">
+          Objective Note
+        </span>
+        <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <p class="font-bold text-amber-950 mb-1">
+            Demonstrating How External Cues Query the Hippocampal Reference Template &amp; Drive Coordinated Action
+          </p>
+          <p>
+            Building directly on <strong>Flowchart A</strong>, our objective in <strong>Flowchart B</strong> is to show how an <strong>External Sensory &amp; Social Cue</strong> (observing another person slumped in heat distress) is routed across the <strong>same shared cortical-subcortical architecture</strong> (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Amyg &rarr; AI 1st &rarr; ACC 2nd &rarr; Layer V VENs 3A&rarr;3B &rarr; rTPJ &rarr; mPFC &rarr; vmPFC</code>), compared against the stored <strong>Hippocampal Reference Template (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Stage 5 &amp; 6A</code>)</strong>, and translated into <strong>Dual Action Outputs (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Stage 6B</code>)</strong>. All exteroceptive sensor classes (photoreceptors, auditory hair cells, tactile mechanoreceptors, chemoreceptors) are cataloged in the <strong>Chapter-End Sensor &amp; Afferent Reference</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Banner -->
+    <header class="bg-slate-900 text-white border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-md mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-bold uppercase tracking-wider mb-2">
+            <span>Flowchart B of 2</span>
+            <span>&bull;</span>
+            <span>External Cue Evaluation &amp; Action Selection (Stages 0&ndash;6)</span>
+          </div>
+          <h1 class="font-serif-editorial text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Observed Distress &rarr; HIPP Template Match &rarr; Dual Action Outputs
+          </h1>
+          <p class="text-slate-300 text-sm mt-1.5 max-w-3xl leading-relaxed">
+            Dedicated flowchart tracing how external sensory/mirror cues (observing another person slumped in heat) traverse the <strong>shared AI &rarr; ACC &rarr; VENs &rarr; rTPJ &rarr; mPFC &rarr; vmPFC</strong> architecture, query the stored <strong>HIPP</strong> reference template (<strong>Stage 5 &amp; 6A</strong>), and arbitrate <strong>(1) Autonomic Readiness</strong> and <strong>(2) Premotor / Goal-Directed Action (Stage 6B)</strong>.
+          </p>
+        </div>
+
+        <!-- Legend -->
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-3.5 text-xs space-y-2 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-0.5 bg-indigo-400 inline-block"></span>
+            <span class="text-slate-200 font-medium">External Cue &amp; Shared Circuit Reuse (0&ndash;4)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-0.5 bg-amber-400 inline-block"></span>
+            <span class="text-slate-200 font-medium">Stage 5 &amp; 6A: HIPP &harr; mPFC/vmPFC Comparator</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-0.5 bg-orange-500 inline-block"></span>
+            <span class="text-slate-200 font-medium">Stage 6B: Dual Action Output Arbitration</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-prev" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-semibold transition">
+            &larr; Step Back
+          </button>
+          <button id="btn-play" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+            <span id="play-icon">&#9654;</span>
+            <span id="play-label">Auto-Play Flowchart B</span>
+          </button>
+          <button id="btn-next" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs sm:text-sm font-semibold transition">
+            Step Forward &rarr;
+          </button>
+          <button id="btn-reset" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800/70 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition">
+            Reset Overview
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5">
+          <label for="speed-select" class="text-xs font-semibold text-slate-300">Playback Speed:</label>
+          <select id="speed-select" class="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-xs font-bold text-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="0.1" selected>0.1x (Ultra-Slow Study)</option>
+            <option value="0.25">0.25x (Detailed Inspection)</option>
+            <option value="0.5">0.5x (Moderate)</option>
+            <option value="1">1.0x (Standard)</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace: Flowchart Canvas + Stage Inspector -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- Flowchart Diagram Canvas (8 cols) -->
+      <div class="xl:col-span-8 bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Top-to-Bottom Signal Flowchart &bull; Click Any Block to Inspect
+          </span>
+          <span id="stage-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
+            Overview: Complete External Sequence (Stages 0&ndash;6)
+          </span>
+        </div>
+
+        <div class="diagram-scroll overflow-x-auto pb-2">
+          <div class="relative min-w-[780px] h-[1050px] mx-auto select-none bg-slate-50/70 rounded-xl border border-slate-200/90">
+
+            <!-- SVG Connector Layer -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 780 1050" preserveAspectRatio="none">
+              <defs>
+                <marker id="arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f46e5" />
+                </marker>
+                <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48" />
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#d97706" />
+                </marker>
+                <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#ea580c" />
+                </marker>
+              </defs>
+
+              <!-- Swimlane Tier Backgrounds -->
+              <rect x="18" y="14" width="744" height="118" rx="12" fill="#eef2ff" fill-opacity="0.7" stroke="#c7d2fe" stroke-dasharray="4 4" />
+              <text x="30" y="31" fill="#3730a3" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 0 &bull; EXTERNAL SENSORY &amp; MIRROR/STS CUE ENTRY</text>
+
+              <rect x="18" y="144" width="744" height="136" rx="12" fill="#f0f9ff" fill-opacity="0.65" stroke="#bae6fd" stroke-dasharray="4 4" />
+              <text x="30" y="161" fill="#0369a1" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 1 &amp; 2 &bull; SHARED SALIENCE CIRCUIT REUSE: Amyg &rarr; AI (1st) &rarr; ACC (2nd)</text>
+
+              <rect x="18" y="292" width="744" height="122" rx="12" fill="#fff1f2" fill-opacity="0.65" stroke="#fecdd3" stroke-dasharray="4 4" />
+              <text x="30" y="309" fill="#be123c" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 3 &bull; STAGGERED LAYER V VEN RELAY (3A: AI &rarr; rTPJ FIRST; 3B: ACC &rarr; mPFC SECOND)</text>
+
+              <rect x="18" y="426" width="744" height="214" rx="12" fill="#f5f3ff" fill-opacity="0.65" stroke="#ddd6fe" stroke-dasharray="4 4" />
+              <text x="30" y="443" fill="#6d28d9" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 4 &bull; EXTERNAL SOURCE ATTRIBUTION &amp; APPRAISAL (rTPJ &rarr; mPFC &rarr; vmPFC)</text>
+
+              <rect x="18" y="652" width="744" height="186" rx="12" fill="#fffbeb" fill-opacity="0.8" stroke="#fde68a" stroke-dasharray="4 4" />
+              <text x="30" y="669" fill="#b45309" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 5 &amp; 6A &bull; HIPP TEMPLATE QUERY &amp; COMPARATOR EVALUATION LOOP (HIPP &harr; mPFC / vmPFC)</text>
+
+              <rect x="18" y="850" width="744" height="184" rx="12" fill="#fff7ed" fill-opacity="0.85" stroke="#fed7aa" stroke-dasharray="4 4" />
+              <text x="30" y="867" fill="#c2410c" font-size="10" font-weight="800" letter-spacing="0.06em">TIER 6B &bull; vmPFC&ndash;ACC&ndash;STRIATAL/PREMOTOR ARBITRATION &amp; DUAL ACTION OUTPUTS</text>
+
+              <!-- ================= CONNECTORS ================= -->
+
+              <!-- Stage 0 -> Amygdala & AI (1st) -->
+              <path id="e-0-amyg" data-edge="0-amyg" class="edge-path" d="M 260 116 L 145 116 L 145 174" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-indigo)" />
+              <path id="e-0-ai" data-edge="0-ai" class="edge-path" d="M 390 116 L 390 174" stroke="#4f46e5" stroke-width="2.7" marker-end="url(#arr-indigo)" />
+
+              <!-- Stage 1 -> Stage 2 -->
+              <path id="e-amyg-ai" data-edge="amyg-ai" class="edge-path" d="M 248 214 L 296 214" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-indigo)" />
+              <path id="e-ai-acc" data-edge="ai-acc" class="edge-path" d="M 488 214 L 538 214" stroke="#4f46e5" stroke-width="2.8" marker-end="url(#arr-indigo)" />
+
+              <!-- Stage 3A & 3B VENs -->
+              <path id="e-ai-ven3a" data-edge="ai-ven3a" class="edge-path" d="M 390 254 L 390 278 L 225 278 L 225 322" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-rose)" />
+              <path id="e-ven3a-rtpj" data-edge="ven3a-rtpj" class="edge-path" d="M 225 398 L 225 456" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)" />
+
+              <path id="e-acc-ven3b" data-edge="acc-ven3b" class="edge-path" d="M 636 254 L 636 278 L 555 278 L 555 322" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arr-rose)" />
+              <path id="e-ven3b-mpfc" data-edge="ven3b-mpfc" class="edge-path" d="M 555 398 L 555 456" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arr-rose)" />
+
+              <!-- Stage 4: rTPJ -> mPFC -> vmPFC -->
+              <path id="e-rtpj-mpfc" data-edge="rtpj-mpfc" class="edge-path" d="M 366 494 L 414 494" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-indigo)" />
+              <path id="e-mpfc-vmpfc" data-edge="mpfc-vmpfc" class="edge-path" d="M 555 532 L 555 552 L 390 552 L 390 564" stroke="#4f46e5" stroke-width="2.7" marker-end="url(#arr-indigo)" />
+
+              <!-- Stage 5: vmPFC -> HIPP Pattern Query -->
+              <path id="e-vmpfc-hipp" data-edge="vmpfc-hipp" class="edge-path" d="M 320 628 L 320 682 L 220 682 L 220 704" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)" />
+
+              <!-- Stage 6A: HIPP <-> mPFC/vmPFC Comparator -->
+              <path id="e-hipp-cmp" data-edge="hipp-cmp" class="edge-path" d="M 374 756 L 416 756" stroke="#d97706" stroke-width="2.8" marker-end="url(#arr-amber)" />
+              <path id="e-cmp-pfc" data-edge="cmp-pfc" class="edge-path" d="M 565 704 L 565 596 L 548 596" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arr-amber)" />
+
+              <!-- Stage 6B: Comparator -> Dual Action Arbitration -> Dual Outputs -->
+              <path id="e-cmp-arb" data-edge="cmp-arb" class="edge-path" d="M 565 808 L 565 836 L 390 836 L 390 878" stroke="#ea580c" stroke-width="3" marker-end="url(#arr-orange)" />
+              <path id="e-arb-auto" data-edge="arb-auto" class="edge-path" d="M 270 936 L 205 936 L 205 954" stroke="#ea580c" stroke-width="2.8" marker-end="url(#arr-orange)" />
+              <path id="e-arb-motor" data-edge="arb-motor" class="edge-path" d="M 510 936 L 575 936 L 575 954" stroke="#ea580c" stroke-width="2.8" marker-end="url(#arr-orange)" />
+            </svg>
+
+            <!-- ================= FLOWCHART BLOCKS ================= -->
+
+            <!-- TIER 0: External Sensory & Mirror/STS Cue -->
+            <div id="node-0ext" data-node="0ext" class="flow-node absolute left-[130px] top-[40px] w-[520px] bg-white border-2 border-indigo-500 rounded-xl p-2.5 shadow-xs">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-700 text-white">Stage 0 &bull; External Sensory &amp; Mirror/STS Input</span>
+                <span class="text-[10px] font-bold text-indigo-800">Visual / Auditory Kinematics</span>
+              </div>
+              <div class="font-bold text-xs text-slate-900">Observed Heat Distress in Another Person</div>
+              <p class="text-[10px] text-slate-600 leading-snug">Slumped posture, dry lips, facial tension &amp; labored breathing mapped via perceptual and mirror/STS circuits.</p>
+            </div>
+
+            <!-- TIER 1 & 2: Shared Circuit Reuse -->
+            <div id="node-amyg" data-node="amyg" class="flow-node absolute left-[42px] top-[176px] w-[204px] bg-amber-50 border-2 border-amber-500 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-700 text-white">Stage 1</span>
+                <span class="text-[9.5px] font-bold text-amber-900">Salience</span>
+              </div>
+              <div class="font-bold text-xs text-slate-900 mt-0.5">Amygdala (Amyg)</div>
+              <p class="text-[9.5px] text-slate-700 leading-tight">Flags distress cues in posture &amp; face.</p>
+            </div>
+
+            <div id="node-ai" data-node="ai" class="flow-node absolute left-[298px] top-[176px] w-[188px] bg-teal-50 border-2 border-teal-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-teal-700 text-white">Stage 2a</span>
+                <span class="text-[9.5px] font-extrabold text-teal-800">Receives 1st</span>
+              </div>
+              <div class="font-bold text-xs text-teal-950 mt-0.5">Anterior Insula (AI)</div>
+              <p class="text-[9.5px] text-teal-900 leading-tight">Maps observed distress onto somatic state primitives first.</p>
+            </div>
+
+            <div id="node-acc" data-node="acc" class="flow-node absolute left-[540px] top-[176px] w-[196px] bg-sky-50 border-2 border-sky-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-sky-700 text-white">Stage 2b</span>
+                <span class="text-[9.5px] font-extrabold text-sky-800">Receives 2nd</span>
+              </div>
+              <div class="font-bold text-xs text-sky-950 mt-0.5">Anterior Cingulate (ACC)</div>
+              <p class="text-[9.5px] text-sky-900 leading-tight">Registers urgency &amp; prepares mobilization second.</p>
+            </div>
+
+            <!-- TIER 3: Staggered Layer V VENs -->
+            <div id="node-ven3a" data-node="ven3a" class="flow-node absolute left-[74px] top-[324px] w-[300px] bg-rose-50 border-2 border-rose-500 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-700 text-white">Sub-Phase 3A &bull; Fires 1st</span>
+                <span class="text-[9.5px] font-bold text-rose-800">Layer V VENs</span>
+              </div>
+              <div class="font-bold text-xs text-rose-950 mt-0.5">AI VENs &rarr; rTPJ Projection</div>
+              <p class="text-[9.5px] text-rose-900 leading-tight">Rapidly relays somatic resonance to rTPJ first.</p>
+            </div>
+
+            <div id="node-ven3b" data-node="ven3b" class="flow-node absolute left-[406px] top-[324px] w-[300px] bg-rose-50 border-2 border-rose-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-rose-800 text-white">Sub-Phase 3B &bull; Fires 2nd (+ms)</span>
+                <span class="text-[9.5px] font-bold text-rose-800">Layer V VENs</span>
+              </div>
+              <div class="font-bold text-xs text-rose-950 mt-0.5">ACC VENs &rarr; mPFC Projection</div>
+              <p class="text-[9.5px] text-rose-900 leading-tight">Transmits priority signal to mPFC milliseconds later.</p>
+            </div>
+
+            <!-- TIER 4: rTPJ -> mPFC -> vmPFC -->
+            <div id="node-rtpj" data-node="rtpj" class="flow-node absolute left-[84px] top-[458px] w-[280px] bg-indigo-50 border-2 border-indigo-500 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-indigo-700 text-white">Stage 4a &bull; Other Attribution</span>
+                <span class="text-[9.5px] font-bold text-indigo-800">Self&ndash;Other Boundary</span>
+              </div>
+              <div class="font-bold text-xs text-indigo-950 mt-0.5">Right Temporoparietal Junction (rTPJ)</div>
+              <p class="text-[9.5px] text-indigo-900 leading-tight">Tags distress as belonging to the external person, not oneself.</p>
+            </div>
+
+            <div id="node-mpfc" data-node="mpfc" class="flow-node absolute left-[416px] top-[458px] w-[280px] bg-violet-50 border-2 border-violet-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-violet-700 text-white">Sub-Phase 4A &bull; Context 1st</span>
+                <span class="text-[9.5px] font-bold text-violet-800">Situational Model</span>
+              </div>
+              <div class="font-bold text-xs text-violet-950 mt-0.5">Medial Prefrontal Cortex (mPFC)</div>
+              <p class="text-[9.5px] text-violet-900 leading-tight">Infers external cause: heat exhaustion &amp; need for hydration.</p>
+            </div>
+
+            <div id="node-vmpfc" data-node="vmpfc" class="flow-node absolute left-[230px] top-[566px] w-[320px] bg-purple-50 border-2 border-purple-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-purple-700 text-white">Sub-Phases 4B&ndash;4C &bull; Valuation 2nd</span>
+                <span class="text-[9.5px] font-bold text-purple-800">Relational Value</span>
+              </div>
+              <div class="font-bold text-xs text-purple-950 mt-0.5">Ventromedial Prefrontal Cortex (vmPFC)</div>
+              <p class="text-[9.5px] text-purple-900 leading-tight">Assigns social/survival significance &amp; routes profile to HIPP.</p>
+            </div>
+
+            <!-- TIER 5 & 6A: HIPP Pattern Query & Comparator Loop -->
+            <div id="node-hipp" data-node="hipp" class="flow-node absolute left-[64px] top-[706px] w-[308px] bg-emerald-50 border-2 border-emerald-600 rounded-xl p-2.5 shadow-xs">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-700 text-white">Stage 5 &bull; Pattern Completion</span>
+                <span class="text-[9.5px] font-bold text-emerald-800">CA3 / CA1 Query</span>
+              </div>
+              <div class="font-bold text-xs text-emerald-950">HIPP Reference Template Match</div>
+              <p class="text-[9.5px] text-emerald-900 leading-snug">Matches observed cues against stored Part A template (<em>dry throat + slumped fatigue = urgent hydration deficit</em>).</p>
+            </div>
+
+            <div id="node-cmp" data-node="cmp" class="flow-node absolute left-[418px] top-[706px] w-[308px] bg-amber-50 border-2 border-amber-500 rounded-xl p-2.5 shadow-xs">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">Sub-Phase 6A &bull; Comparator</span>
+                <span class="text-[9.5px] font-bold text-amber-900">HIPP &harr; PFC</span>
+              </div>
+              <div class="font-bold text-xs text-amber-950">mPFC &amp; vmPFC Action-Outcome Check</div>
+              <p class="text-[9.5px] text-amber-900 leading-snug"><strong>mPFC</strong> verifies causal/remedy fit; <strong>vmPFC</strong> weighs expected helping benefit vs. effort &amp; safety cost.</p>
+            </div>
+
+            <!-- TIER 6B: Arbitration & Dual Action Outputs -->
+            <div id="node-arb" data-node="arb" class="flow-node absolute left-[200px] top-[880px] w-[380px] bg-orange-50 border-2 border-orange-600 rounded-xl p-2 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-700 text-white">Sub-Phase 6B &bull; Executive Gate</span>
+                <span class="text-[9.5px] font-bold text-orange-900">Go / No-Go Scaling</span>
+              </div>
+              <div class="font-bold text-xs text-orange-950 mt-0.5">vmPFC&ndash;ACC&ndash;Striatal / Premotor Arbitration</div>
+              <p class="text-[9.5px] text-orange-900 leading-tight">Dispatches two coordinated outputs when safe and feasible:</p>
+            </div>
+
+            <div id="node-out-auto" data-node="out-auto" class="flow-node absolute left-[44px] top-[956px] w-[322px] bg-slate-900 text-white border-2 border-amber-500 rounded-xl p-2.5 shadow-sm">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">Output 1 &bull; Metabolic Fuel</span>
+                <span class="text-[9.5px] font-semibold text-amber-300">Hypothalamus / Brainstem</span>
+              </div>
+              <div class="font-bold text-xs text-white">Autonomic Readiness</div>
+              <p class="text-[9.5px] text-slate-300 leading-tight">Scales heart rate, respiration &amp; alertness to fuel physical action.</p>
+            </div>
+
+            <div id="node-out-motor" data-node="out-motor" class="flow-node absolute left-[414px] top-[956px] w-[322px] bg-slate-900 text-white border-2 border-orange-500 rounded-xl p-2.5 shadow-sm">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-600 text-white">Output 2 &bull; Behavioral Policy</span>
+                <span class="text-[9.5px] font-semibold text-orange-300">Striatum / Premotor</span>
+              </div>
+              <div class="font-bold text-xs text-white">Premotor / Goal-Directed Action</div>
+              <p class="text-[9.5px] text-slate-300 leading-tight">Executes targeted help (offering water &amp; shade) or restrains if unsafe.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Stage Inspector Panel (4 cols) -->
+      <aside class="xl:col-span-4 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 sticky top-6">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <span id="insp-badge" class="px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-900">
+            Flowchart B Overview
+          </span>
+          <span id="insp-count" class="text-xs font-semibold text-slate-400">
+            Stages 0 &rarr; 6
+          </span>
+        </div>
+
+        <h2 id="insp-title" class="font-serif-editorial text-xl font-bold text-slate-900 mt-3 leading-snug">
+          External Cue Evaluation &amp; Dual Action Outputs (Stages 0&ndash;6)
+        </h2>
+
+        <p id="insp-summary" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+          Flowchart B isolates the <strong>external social/environmental pathway</strong>. Press <strong>Auto-Play Flowchart B</strong> or <strong>Step Forward</strong> to trace how observing another person in heat distress reuses the shared circuit (<code>Stages 1&ndash;4</code>), queries <code>HIPP</code> (<code>Stage 5 &amp; 6A</code>), and dispatches dual outputs (<code>Stage 6B</code>).
+        </p>
+
+        <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Circuit Reuse &amp; Comparator Logic
+          </h3>
+          <p id="insp-mechanism" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Because <code>rTPJ</code> tags the signal as <strong>external (other)</strong> while <code>HIPP</code> reinstates the Part A template into <code>mPFC</code> and <code>vmPFC</code>, the brain understands the other person's deficit without confusing it with one's own body—then scales autonomic fuel and goal-directed action.
+          </p>
+        </div>
+
+        <div class="mt-3.5 bg-orange-50/80 border border-orange-200 rounded-xl p-3.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-orange-900 mb-1">
+            Why Flowchart B Extends to Stage 6B
+          </h3>
+          <p id="insp-note" class="text-xs sm:text-sm text-orange-950 leading-relaxed">
+            Recognizing distress is only complete when <code>vmPFC&ndash;ACC&ndash;striatal/premotor</code> arbitration pairs <strong>(1) Autonomic Readiness</strong> with <strong>(2) Premotor / Goal-Directed Action</strong>—acting constructively when safe or withholding impulsive action when dangerous.
+          </p>
+        </div>
+
+        <!-- Core Architectural Conclusion (Placed directly after Why Flowchart B Extends to Stage 6B) -->
+        <div class="mt-3.5 bg-slate-900 text-white border-2 border-indigo-500/70 rounded-xl p-3.5 shadow-sm">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-1.5">
+            Core Architectural Conclusion
+          </h3>
+          <p class="font-serif-editorial text-xs sm:text-sm font-bold text-white leading-relaxed">
+            Both Internal And External Cues Are Processed Through The Same Shared Neural Architecture&mdash;With Cultural And Contextual Factors Modulating Appraisal And Expression Rather Than Operating Separate Anatomical Systems.
+          </p>
+        </div>
+
+        <!-- Direct Stage Jump Buttons -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            Jump Directly to Flowchart Stage
+          </div>
+          <div id="jump-grid" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FLOW_B_STEPS = [
+        {
+          id: 'stage0',
+          label: '0: External Sensory Cue',
+          badge: 'Stage 0 • External Input',
+          badgeCls: 'bg-indigo-700 text-white',
+          title: 'Stage 0: External Sensory & Mirror/STS Cue Entry',
+          summary: 'Visual and auditory cues of another person slumped in heat with dry lips and labored breathing enter perceptual and superior temporal sulcus (STS) / mirror pathways.',
+          mechanism: 'Kinematic and facial distress cues are mapped rapidly onto shared cortical hubs without requiring an internal physiological deficit in the observer.',
+          note: 'Notice that Flowchart B starts from external sensory perception rather than internal visceral afferents.',
+          nodes: ['0ext', 'amyg', 'ai'],
+          edges: { '0-amyg': 'active-cue', '0-ai': 'active-cue' }
+        },
+        {
+          id: 'stage1_2',
+          label: '1–2: Amyg → AI (1st) → ACC (2nd)',
+          badge: 'Stages 1–2 • Shared Reuse',
+          badgeCls: 'bg-sky-700 text-white',
+          title: 'Stages 1–2: Shared Circuit Reuse — Amyg → AI (1st) → ACC (2nd)',
+          summary: 'The Amygdala flags distress salience while perceptual/mirror inputs enter AI first (engaging somatic primitives of heat/fatigue) and relay to ACC second for priority mobilization.',
+          mechanism: 'The exact same AI (1st) → ACC (2nd) sequence from Flowchart A is reused here to register the affective meaning of the observed cue.',
+          note: 'Shared neural architecture allows lived bodily experience to ground recognition of another person\'s state.',
+          nodes: ['amyg', 'ai', 'acc'],
+          edges: { 'amyg-ai': 'active-cue', 'ai-acc': 'active-cue' }
+        },
+        {
+          id: 'stage3',
+          label: '3: VENs (3A → 3B)',
+          badge: 'Stage 3 • Layer V VEN Relay',
+          badgeCls: 'bg-rose-700 text-white',
+          title: 'Stage 3: Staggered Layer V VEN Relay (Sub-Phase 3A → 3B)',
+          summary: 'High-speed Layer V von Economo Neurons transmit integrated signals from AI and ACC toward higher social and contextual networks in two staggered beats.',
+          mechanism: 'Sub-Phase 3A: AI VENs fire rapidly toward rTPJ first. Sub-Phase 3B: Milliseconds later, ACC VENs fire toward mPFC second.',
+          note: 'Maturation of these VEN pathways around age four enables rapid bridging between primary feeling and perspective-taking.',
+          nodes: ['ai', 'acc', 'ven3a', 'ven3b', 'rtpj', 'mpfc'],
+          edges: { 'ai-ven3a': 'active-ven', 'ven3a-rtpj': 'active-ven', 'acc-ven3b': 'active-ven', 'ven3b-mpfc': 'active-ven' }
+        },
+        {
+          id: 'stage4',
+          label: '4: rTPJ → mPFC → vmPFC',
+          badge: 'Stage 4 • Attribution & Appraisal',
+          badgeCls: 'bg-violet-700 text-white',
+          title: 'Stage 4: External Attribution & Sequential Appraisal (rTPJ → mPFC → vmPFC)',
+          summary: 'rTPJ tags the distress as belonging to the external person, preserving self–other boundaries while mPFC and vmPFC model situational context and relational value.',
+          mechanism: 'rTPJ prevents emotional contagion confusion; mPFC (4A) models external heat exhaustion first; vmPFC (4B–4C) assigns relational/survival significance second.',
+          note: 'After Stage 4, vmPFC routes the integrated external profile into HIPP for memory comparison.',
+          nodes: ['rtpj', 'mpfc', 'vmpfc'],
+          edges: { 'rtpj-mpfc': 'active-cue', 'mpfc-vmpfc': 'active-cue' }
+        },
+        {
+          id: 'stage5_6a',
+          label: '5 & 6A: HIPP Template & Comparator',
+          badge: 'Stage 5 & 6A • Comparator Loop',
+          badgeCls: 'bg-amber-600 text-white',
+          title: 'Stage 5 & Sub-Phase 6A: HIPP Template Match & PFC Comparator Loop',
+          summary: 'HIPP pattern completion (CA3/CA1) matches the external cues against the stored Part A template and exchanges signals with mPFC and vmPFC.',
+          mechanism: 'mPFC checks causal/action-outcome fit (water & shade relieve heat deficit), while vmPFC weighs expected helping value against physical effort and environmental safety cost.',
+          note: 'This comparator loop bridges past first-person knowledge with present decision-making.',
+          nodes: ['vmpfc', 'hipp', 'cmp', 'mpfc'],
+          edges: { 'vmpfc-hipp': 'active-compare', 'hipp-cmp': 'active-compare', 'cmp-pfc': 'active-compare' }
+        },
+        {
+          id: 'stage6b',
+          label: '6B: Dual Action Outputs',
+          badge: 'Sub-Phase 6B • Dual Outputs',
+          badgeCls: 'bg-orange-700 text-white',
+          title: 'Sub-Phase 6B: vmPFC–ACC–Striatal/Premotor Arbitration & Dual Outputs',
+          summary: 'Once validated by the comparator loop, executive arbitration dispatches two coordinated outputs simultaneously to execute an adaptive response.',
+          mechanism: 'Output 1 (Autonomic Readiness) mobilizes metabolic fuel and alertness; Output 2 (Premotor / Goal-Directed Action) selects and executes targeted helping (offering water and shade) or restrains movement if unsafe.',
+          note: 'Flowchart B completes the full perception-to-action arc across shared neural circuitry.',
+          nodes: ['cmp', 'arb', 'out-auto', 'out-motor'],
+          edges: { 'cmp-arb': 'active-action', 'arb-auto': 'active-action', 'arb-motor': 'active-action' }
+        }
+      ];
+
+      let currentIdx = -1;
+      let isPlaying = false;
+      let timerId = null;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnPlay = document.getElementById('btn-play');
+      const btnNext = document.getElementById('btn-next');
+      const btnReset = document.getElementById('btn-reset');
+      const playIcon = document.getElementById('play-icon');
+      const playLabel = document.getElementById('play-label');
+      const speedSelect = document.getElementById('speed-select');
+      const stagePill = document.getElementById('stage-pill');
+
+      const inspBadge = document.getElementById('insp-badge');
+      const inspCount = document.getElementById('insp-count');
+      const inspTitle = document.getElementById('insp-title');
+      const inspSummary = document.getElementById('insp-summary');
+      const inspMechanism = document.getElementById('insp-mechanism');
+      const inspNote = document.getElementById('insp-note');
+      const jumpGrid = document.getElementById('jump-grid');
+
+      const allNodes = document.querySelectorAll('[data-node]');
+      const allEdges = document.querySelectorAll('[data-edge]');
+
+      FLOW_B_STEPS.forEach((st, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = st.label;
+        b.className = 'jump-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-indigo-50 hover:border-indigo-300 transition';
+        b.addEventListener('click', () => {
+          stopPlay();
+          renderStep(idx);
+        });
+        jumpGrid.appendChild(b);
+      });
+
+      const nodeToStep = {
+        '0ext': 0,
+        'amyg': 1, 'ai': 1, 'acc': 1,
+        'ven3a': 2, 'ven3b': 2,
+        'rtpj': 3, 'mpfc': 3, 'vmpfc': 3,
+        'hipp': 4, 'cmp': 4,
+        'arb': 5, 'out-auto': 5, 'out-motor': 5
+      };
+      allNodes.forEach(n => {
+        n.addEventListener('click', () => {
+          const idx = nodeToStep[n.dataset.node];
+          if (typeof idx === 'number') {
+            stopPlay();
+            renderStep(idx);
+          }
+        });
+      });
+
+      function renderStep(idx) {
+        currentIdx = idx;
+        document.querySelectorAll('.jump-btn').forEach((btn, i) => {
+          if (i === idx) {
+            btn.className = 'jump-btn px-2.5 py-1 rounded-lg border border-indigo-600 bg-indigo-600 text-white text-xs font-bold transition';
+          } else {
+            btn.className = 'jump-btn px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-indigo-50 hover:border-indigo-300 transition';
+          }
+        });
+
+        if (idx === -1) {
+          stagePill.textContent = 'Overview: Complete External Sequence (Stages 0–6)';
+          inspBadge.className = 'px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-900';
+          inspBadge.textContent = 'Flowchart B Overview';
+          inspCount.textContent = 'Stages 0 → 6';
+          inspTitle.textContent = 'External Cue Evaluation & Dual Action Outputs (Stages 0–6)';
+          inspSummary.innerHTML = 'Flowchart B isolates the <strong>external social/environmental pathway</strong>. Press <strong>Auto-Play Flowchart B</strong> or <strong>Step Forward</strong> to trace how observing another person in heat distress reuses the shared circuit (<code>Stages 1&ndash;4</code>), queries <code>HIPP</code> (<code>Stage 5 &amp; 6A</code>), and dispatches dual outputs (<code>Stage 6B</code>).';
+          inspMechanism.innerHTML = 'Because <code>rTPJ</code> tags the signal as <strong>external (other)</strong> while <code>HIPP</code> reinstates the Part A template into <code>mPFC</code> and <code>vmPFC</code>, the brain understands the other person\'s deficit without confusing it with one\'s own body—then scales autonomic fuel and goal-directed action.';
+          inspNote.innerHTML = 'Recognizing distress is only complete when <code>vmPFC&ndash;ACC&ndash;striatal/premotor</code> arbitration pairs <strong>(1) Autonomic Readiness</strong> with <strong>(2) Premotor / Goal-Directed Action</strong>—acting constructively when safe or withholding impulsive action when dangerous.';
+
+          allNodes.forEach(n => n.classList.remove('active-node', 'dimmed-node'));
+          allEdges.forEach(e => {
+            e.classList.remove('dimmed-edge', 'active-cue', 'active-ven', 'active-compare', 'active-action');
+          });
+          return;
+        }
+
+        const st = FLOW_B_STEPS[idx];
+        stagePill.textContent = `Active: ${st.label}`;
+        inspBadge.className = `px-2.5 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider ${st.badgeCls}`;
+        inspBadge.textContent = st.badge;
+        inspCount.textContent = `Step ${idx + 1} of ${FLOW_B_STEPS.length}`;
+        inspTitle.textContent = st.title;
+        inspSummary.textContent = st.summary;
+        inspMechanism.textContent = st.mechanism;
+        inspNote.textContent = st.note;
+
+        allNodes.forEach(n => {
+          if (st.nodes.includes(n.dataset.node)) {
+            n.classList.add('active-node');
+            n.classList.remove('dimmed-node');
+          } else {
+            n.classList.remove('active-node');
+            n.classList.add('dimmed-node');
+          }
+        });
+
+        allEdges.forEach(e => {
+          const eid = e.dataset.edge;
+          e.classList.remove('dimmed-edge', 'active-cue', 'active-ven', 'active-compare', 'active-action');
+          if (st.edges[eid]) {
+            e.classList.add(st.edges[eid]);
+          } else {
+            e.classList.add('dimmed-edge');
+          }
+        });
+      }
+
+      function stepDuration() {
+        const sp = parseFloat(speedSelect.value) || 0.1;
+        return Math.round(1800 / sp);
+      }
+
+      function scheduleNext() {
+        clearTimeout(timerId);
+        if (!isPlaying) return;
+        timerId = setTimeout(() => {
+          const next = (currentIdx + 1) % FLOW_B_STEPS.length;
+          renderStep(next);
+          scheduleNext();
+        }, stepDuration());
+      }
+
+      function startPlay() {
+        isPlaying = true;
+        playIcon.innerHTML = '&#10074;&#10074;';
+        playLabel.textContent = 'Pause Flowchart B';
+        btnPlay.classList.replace('bg-indigo-600', 'bg-amber-600');
+        btnPlay.classList.replace('hover:bg-indigo-500', 'hover:bg-amber-500');
+        if (currentIdx === -1) renderStep(0);
+        scheduleNext();
+      }
+
+      function stopPlay() {
+        isPlaying = false;
+        clearTimeout(timerId);
+        playIcon.innerHTML = '&#9654;';
+        playLabel.textContent = 'Auto-Play Flowchart B';
+        btnPlay.classList.replace('bg-amber-600', 'bg-indigo-600');
+        btnPlay.classList.replace('hover:bg-amber-500', 'hover:bg-indigo-500');
+      }
+
+      btnPlay.addEventListener('click', () => isPlaying ? stopPlay() : startPlay());
+      btnNext.addEventListener('click', () => {
+        stopPlay();
+        renderStep(currentIdx === -1 ? 0 : (currentIdx + 1) % FLOW_B_STEPS.length);
+      });
+      btnPrev.addEventListener('click', () => {
+        stopPlay();
+        renderStep(currentIdx <= 0 ? FLOW_B_STEPS.length - 1 : currentIdx - 1);
+      });
+      btnReset.addEventListener('click', () => {
+        stopPlay();
+        renderStep(-1);
+      });
+      speedSelect.addEventListener('change', () => {
+        if (isPlaying) scheduleNext();
+      });
+    })();
+  </script>
+</body>
+</html>

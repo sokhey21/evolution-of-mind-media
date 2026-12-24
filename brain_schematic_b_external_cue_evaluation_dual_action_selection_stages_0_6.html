@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Schematic B: External Cue Evaluation &amp; Dual Action Selection (Stages 0–6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+    .serif-heading {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+    .brain-node {
+      cursor: pointer;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .brain-node:hover {
+      filter: brightness(1.07);
+    }
+    .pathway-base {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.3s ease;
+    }
+    .pathway-flow {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 9 14;
+      animation: dashFlow 13s linear infinite;
+      transition: opacity 0.3s ease;
+    }
+    .pathway-flow.fast-ven {
+      stroke-dasharray: 14 10;
+      animation: dashFlow 6.25s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -46;
+      }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: nodePulse 2.4s ease-out infinite;
+    }
+    @keyframes nodePulse {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+      }
+      75% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.48);
+        opacity: 0;
+      }
+    }
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+    @media (max-width: 1180px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1. COMPACT FULL-WIDTH HEADER BANNER -->
+  <header style="background-color: #1e293b; width: 100%;" class="text-slate-50 border-b border-slate-700 px-4 sm:px-6 py-3.5">
+    <div style="display: flex; flex-direction: column; width: 100%;" class="max-w-[1680px] mx-auto gap-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 w-full">
+        <span class="text-[11px] uppercase tracking-widest text-indigo-300 font-bold">
+          Brain Schematic B of 2 &bull; External Cue Evaluation, HIPP Pattern Comparison &amp; Action Selection (Stages 0&ndash;6)
+        </span>
+        <span class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded bg-indigo-900/80 text-indigo-100 border border-indigo-500">
+          Part B &bull; Anatomical &amp; Functional Schematic
+        </span>
+      </div>
+      <h1 class="serif-heading text-base sm:text-xl font-bold text-white leading-snug w-full">
+        External Sensory &amp; Mirror Cue &rarr; HIPP Template Match &rarr; Dual Action Outputs (Stages 0&ndash;6)
+      </h1>
+      <p class="text-xs text-slate-300 leading-relaxed w-full">
+        <strong class="text-amber-300 font-semibold">Schematic Note:</strong> This conceptual diagram illustrates how external social/environmental cues reuse the shared neural architecture (Stages 0&ndash;4), compare against the stored Part A template in HIPP (Stages 5&ndash;6A), and dispatch coordinated autonomic and premotor action outputs (Stage 6B).
+      </p>
+    </div>
+  </header>
+
+  <!-- HIGHLIGHTED OBJECTIVE NOTE BANNER -->
+  <section class="bg-amber-50 border-b-2 border-amber-300 px-4 sm:px-6 py-3 w-full">
+    <div class="max-w-[1680px] mx-auto flex items-start gap-3">
+      <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider shrink-0 mt-0.5">
+        Objective Note
+      </span>
+      <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+        <strong>Demonstrating Circuit Reuse, Template Matching &amp; Dual Action Arbitration:</strong> Building directly on <strong>Brain Schematic A</strong>, our core objective in <strong>Brain Schematic B</strong> is to trace how an <strong>External Sensory &amp; Mirror Cue</strong> (observing another person slumped in heat distress) traverses the <strong>exact same shared neural circuitry</strong> (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Amyg &rarr; AI 1st &rarr; ACC 2nd &rarr; Layer V VENs 3A&rarr;3B &rarr; rTPJ &rarr; mPFC &rarr; vmPFC</code>), queries the stored <strong>Hippocampal Reference Template (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Stage 5 &amp; 6A</code>)</strong>, and arbitrates <strong>(1) Autonomic Readiness</strong> and <strong>(2) Premotor / Goal-Directed Action (<code class="font-mono text-xs bg-amber-100 px-1 rounded">Stage 6B</code>)</strong>. All exteroceptive sensor classes are cataloged in the <strong>Chapter-End Sensor &amp; Afferent Reference</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- UNIFIED LIGHT-SLATE CONTROL BAR -->
+  <section class="bg-slate-100 border-b border-slate-300 px-4 sm:px-6 py-2.5 w-full">
+    <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-700 text-white shadow-xs">
+          Part B Active: External Sensory Cue (Recognizing Heat Distress &amp; Action, Stages 0&ndash;6)
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btnPlayPause" type="button"
+          class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-1.5 shadow-xs">
+          <span id="playIcon">&#9654;</span>
+          <span id="playLabel">Play Brain Schematic B</span>
+        </button>
+        <button id="btnPrev" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-200 text-slate-800 border border-slate-300">
+          &larr; Step Back
+        </button>
+        <button id="btnNext" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white hover:bg-slate-200 text-slate-800 border border-slate-300">
+          Step Forward &rarr;
+        </button>
+        <button id="btnReset" type="button"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white hover:bg-slate-200 text-slate-700 border border-slate-300">
+          Reset Overview
+        </button>
+
+        <div class="flex items-center bg-white border border-slate-300 rounded-lg p-0.5 ml-1" role="group" aria-label="Playback Speed">
+          <button id="btnSpeed01" type="button" class="px-2 py-1 rounded-md text-[11px] font-extrabold bg-amber-400 text-slate-950">0.1x</button>
+          <button id="btnSpeed025" type="button" class="px-2 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-100">0.25x</button>
+          <button id="btnSpeed05" type="button" class="px-2 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-100">0.5x</button>
+          <button id="btnSpeed1" type="button" class="px-2 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-100">1x</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKED EXAMPLE BANNER -->
+  <section class="bg-indigo-50/90 border-b border-indigo-200 px-4 sm:px-6 py-2.5 w-full">
+    <div class="max-w-[1680px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+      <div class="flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-slate-900">
+        <span class="px-2.5 py-0.5 rounded bg-indigo-700 text-white text-[10.5px] font-extrabold uppercase tracking-wider shrink-0">
+          Part B &bull; Worked Example
+        </span>
+        <p id="exampleText" class="leading-snug">
+          <strong>Recognizing Heat Distress &amp; Coordinated Action (Stages 0&ndash;6):</strong> Observing a person slumped with dry lips engages shared circuitry, matches against HIPP Store (6A), and dispatches (1) Autonomic Readiness and (2) Premotor / Goal-Directed Action (6B).
+        </p>
+      </div>
+      <span id="stageBadge" class="px-3 py-1 rounded-full bg-slate-900 text-indigo-300 font-bold text-[11px] shrink-0 self-start lg:self-center">
+        Stage 0 of 6: External Sensory &amp; Mirror Cue Entry
+      </span>
+    </div>
+  </section>
+
+  <!-- Stage Progress Bar -->
+  <div class="w-full bg-slate-200 h-1.5">
+    <div id="stageProgressBar" class="bg-indigo-600 h-full w-0"></div>
+  </div>
+
+  <!-- 2. LINEAR SCHEMATIC FLOW BAR (STAGES 0-6) -->
+  <nav class="bg-slate-900 text-slate-200 px-4 sm:px-6 py-2.5 border-b border-slate-800 overflow-x-auto w-full" aria-label="Part B Linear Schematic Sequence">
+    <div class="max-w-[1680px] mx-auto flex items-center justify-between min-w-[980px] gap-1 text-[10.5px] font-bold">
+      <button type="button" data-flow-pill="0" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400">
+        0: External Cue &amp; Mirror/STS
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="1" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400">
+        1: Amygdala Salience
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="2" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400">
+        2: AI (1st) &rarr; ACC (2nd)
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="3" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400">
+        3: VENs (3A: AI&rarr;rTPJ, 3B: ACC&rarr;mPFC)
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="4" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400">
+        4: rTPJ &rarr; mPFC &rarr; vmPFC
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="5" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-amber-400">
+        5: HIPP Pattern Query
+      </button>
+      <span class="text-slate-500">&rarr;</span>
+      <button type="button" data-flow-pill="6" class="flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-orange-400">
+        6: 6A Comparator &rarr; 6B Autonomic + Premotor Action
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-4 flex flex-col gap-5">
+
+    <!-- 3. MAIN 3-COLUMN VISUAL WORKSPACE (290px | 1fr | 1fr) -->
+    <section class="workspace-grid">
+
+      <!-- LEFT COLUMN (290px): External Stimulus & Mirror/STS Entry SVG Panel -->
+      <div class="bg-white rounded-2xl border-2 border-indigo-600/60 shadow-xs p-3 flex flex-col">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-900">
+            Stimulus &amp; Sensory Entry
+          </span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-900">
+            Stage 0 &bull; External
+          </span>
+        </div>
+
+        <svg id="stimulusSvg" viewBox="0 0 280 390" style="width: 100%;" class="h-auto flex-1 select-none" role="img"
+          aria-label="External Sensory and Mirror Cue diagram showing observed heat distress entering Anterior Insula first">
+          <defs>
+            <marker id="stArrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
+            </marker>
+          </defs>
+
+          <!-- PART B: EXTERNAL SENSORY CUE -->
+          <g id="stimExternalGroup">
+            <rect x="4" y="4" width="272" height="382" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2" />
+            <text x="140" y="24" text-anchor="middle" class="fill-indigo-950 text-[11px] font-extrabold">
+              EXTERNAL SENSORY &amp; MIRROR CUE
+            </text>
+            <text x="140" y="38" text-anchor="middle" class="fill-indigo-800 text-[9.5px] font-semibold">
+              Observed Heat Distress in Another (Part B)
+            </text>
+
+            <rect x="16" y="48" width="196" height="150" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2" />
+            <circle cx="72" cy="86" r="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.2" />
+            <path d="M 52 128 C 58 106, 86 106, 94 130 L 98 158 L 50 158 Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.2" />
+
+            <path d="M 112 78 Q 128 98 112 118" fill="none" stroke="#4f46e5" stroke-width="2.2" />
+            <path d="M 124 70 Q 144 98 124 126" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-dasharray="4 3" />
+            <path d="M 136 62 Q 160 98 136 134" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="3 4" />
+
+            <text x="114" y="175" text-anchor="middle" class="fill-indigo-950 text-[9.2px] font-extrabold">
+              Slumped Posture &amp; Labored Breath
+            </text>
+            <text x="114" y="188" text-anchor="middle" class="fill-slate-600 text-[8.4px]">
+              Dry lips, facial tension &amp; slowed gait
+            </text>
+
+            <rect x="16" y="208" width="196" height="54" rx="9" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8" />
+            <text x="114" y="225" text-anchor="middle" class="fill-indigo-950 text-[9.5px] font-extrabold">
+              Visual / Auditory &amp; Mirror / STS
+            </text>
+            <text x="114" y="239" text-anchor="middle" class="fill-slate-700 text-[8.4px]">
+              Maps observed kinematics onto
+            </text>
+            <text x="114" y="251" text-anchor="middle" class="fill-slate-700 text-[8.4px]">
+              shared AI (1st) &amp; rTPJ circuits
+            </text>
+
+            <path id="trackStimExt" d="M 212 134 L 270 134" class="pathway-base" stroke="#4f46e5" stroke-width="3.2" opacity="0.35" />
+            <path d="M 212 134 L 270 134" class="pathway-flow" stroke="#4f46e5" stroke-width="3.6" marker-end="url(#stArrowIndigo)" />
+            <text x="241" y="124" text-anchor="middle" class="fill-indigo-950 text-[8.5px] font-bold">Cue &rarr; AI</text>
+
+            <rect x="16" y="274" width="248" height="100" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+            <text x="140" y="293" text-anchor="middle" class="fill-orange-950 text-[10px] font-extrabold">
+              Part B: Compare &amp; Act (Stages 0&ndash;6)
+            </text>
+            <text x="140" y="310" text-anchor="middle" class="fill-slate-800 text-[8.8px]">
+              &bull; Stages 1&ndash;4: Shared AI &rarr; ACC &rarr; VENs &rarr; Cortex.
+            </text>
+            <text x="140" y="325" text-anchor="middle" class="fill-slate-800 text-[8.8px]">
+              &bull; Stages 5&ndash;6A: HIPP matches Part A template &rarr;
+            </text>
+            <text x="140" y="341" text-anchor="middle" class="fill-orange-950 text-[8.8px] font-extrabold">
+              6B Dual Outputs: Autonomic + Premotor Action
+            </text>
+          </g>
+
+          <g id="stimParticleLayer" pointer-events="none"></g>
+        </svg>
+      </div>
+
+      <!-- MIDDLE COLUMN (1fr): Sagittal Medial View SVG -->
+      <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-xs p-3 flex flex-col">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-extrabold uppercase tracking-wide text-slate-900">
+            A. Sagittal Medial View
+          </span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+            Midline, HIPP Comparator &amp; Dual Outputs
+          </span>
+        </div>
+
+        <svg id="sagittalSvg" viewBox="0 0 460 390" style="width: 100%;" class="h-auto flex-1 select-none" role="img"
+          aria-label="Sagittal Medial Brain View showing Amygdala, Deep AI Projection, ACC, Layer V VENs, mPFC, vmPFC, HIPP Comparator, and Premotor/Autonomic Action Output">
+          <defs>
+            <marker id="sagArrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488" />
+            </marker>
+            <marker id="sagArrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+            <marker id="sagArrowSky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+            </marker>
+            <marker id="sagArrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
+            </marker>
+            <marker id="sagArrowEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+            </marker>
+            <marker id="sagArrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c" />
+            </marker>
+          </defs>
+
+          <!-- Cortical & Brainstem Silhouette -->
+          <path d="M 56 218
+                   C 40 170, 62 100, 124 66
+                   C 188 32, 282 30, 348 66
+                   C 404 98, 434 152, 426 208
+                   C 420 244, 386 266, 344 270
+                   C 314 273, 282 262, 262 250
+                   L 248 282
+                   C 242 320, 236 360, 232 384
+                   L 190 384
+                   C 192 346, 196 306, 194 272
+                   C 162 290, 110 290, 80 264
+                   C 68 252, 60 234, 56 218 Z"
+                fill="#ffffff" stroke="#334155" stroke-width="3.8" stroke-linejoin="round" />
+
+          <!-- Cerebellum -->
+          <path d="M 74 268
+                   C 60 294, 84 334, 132 342
+                   C 164 347, 184 328, 186 298
+                   C 170 284, 120 278, 74 268 Z"
+                fill="#f1f5f9" stroke="#475569" stroke-width="2.8" stroke-linejoin="round" />
+
+          <!-- Corpus Callosum -->
+          <path d="M 156 174
+                   C 164 130, 234 114, 304 134
+                   C 326 141, 336 158, 324 170
+                   C 312 180, 296 164, 276 158
+                   C 232 146, 188 158, 176 188
+                   C 168 202, 152 194, 156 174 Z"
+                fill="#e2e8f0" stroke="#475569" stroke-width="2.4" stroke-linejoin="round" />
+
+          <!-- Deep AI Projection Box -->
+          <rect x="146" y="170" width="76" height="42" rx="11" fill="#f0fdfa" stroke="#0d9488" stroke-width="2" stroke-dasharray="4 3" />
+          <text x="184" y="164" text-anchor="middle" class="fill-teal-900 text-[9px] font-bold">
+            Deep AI Projection
+          </text>
+
+          <text x="214" y="334" text-anchor="middle" class="fill-slate-600 text-[9px] font-bold">
+            Brainstem / Hypothalamus
+          </text>
+
+          <!-- Dual Action Output Boxes (Stage 6B) -->
+          <rect x="78" y="294" width="124" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="140" y="309" text-anchor="middle" class="fill-orange-950 text-[8.5px] font-extrabold">
+            1. Autonomic Readiness
+          </text>
+
+          <rect x="150" y="42" width="154" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="227" y="57" text-anchor="middle" class="fill-orange-950 text-[8.5px] font-extrabold">
+            2. Premotor / Goal-Directed Action
+          </text>
+
+          <!-- EXTERNAL INPUT PATHWAYS (SAGITTAL) -->
+          <g id="sagExternalPaths">
+            <path id="trackSagExtAI" d="M 76 198 C 112 196, 138 192, 164 190" class="pathway-base" stroke="#4f46e5" stroke-width="3.2" opacity="0.32" />
+            <path d="M 76 198 C 112 196, 138 192, 164 190" class="pathway-flow" stroke="#4f46e5" stroke-width="3.6" marker-end="url(#sagArrowIndigo)" />
+
+            <path id="trackSagExtAmyg" d="M 86 210 C 142 222, 194 228, 234 230" class="pathway-base" stroke="#4f46e5" stroke-width="2.8" opacity="0.3" />
+            <path d="M 86 210 C 142 222, 194 228, 234 230" class="pathway-flow" stroke="#4f46e5" stroke-width="3.2" marker-end="url(#sagArrowIndigo)" />
+          </g>
+
+          <g id="sagStage1to2Paths">
+            <path id="trackSagAmygAI" d="M 238 220 C 224 210, 210 202, 200 196" class="pathway-base" stroke="#0d9488" stroke-width="3.2" opacity="0.3" />
+            <path d="M 238 220 C 224 210, 210 202, 200 196" class="pathway-flow" stroke="#0d9488" stroke-width="3.5" marker-end="url(#sagArrowTeal)" />
+          </g>
+
+          <g id="sagStage2Paths">
+            <path id="trackSagAI_ACC" d="M 194 174 C 206 144, 228 122, 250 110" class="pathway-base" stroke="#0284c7" stroke-width="3.4" opacity="0.32" />
+            <path d="M 194 174 C 206 144, 228 122, 250 110" class="pathway-flow" stroke="#0284c7" stroke-width="3.8" marker-end="url(#sagArrowSky)" />
+          </g>
+
+          <g id="sagStage3Paths">
+            <path id="trackSagVEN_rTPJ" d="M 198 180 C 232 150, 266 136, 304 132" class="pathway-base" stroke="#f43f5e" stroke-width="3.4" stroke-dasharray="4 3" opacity="0.3" />
+            <path d="M 198 180 C 232 150, 266 136, 304 132" class="pathway-flow fast-ven" stroke="#f43f5e" stroke-width="3.8" />
+
+            <path id="trackSagVEN_mPFC" d="M 288 106 C 322 106, 348 116, 366 136" class="pathway-base" stroke="#e11d48" stroke-width="3.5" opacity="0.3" />
+            <path d="M 288 106 C 322 106, 348 116, 366 136" class="pathway-flow fast-ven" stroke="#e11d48" stroke-width="4" />
+          </g>
+
+          <g id="sagStage4Paths">
+            <path id="trackSag_mPFC_vmPFC" d="M 374 156 C 378 172, 376 186, 368 200" class="pathway-base" stroke="#7c3aed" stroke-width="3.6" opacity="0.32" />
+            <path d="M 374 156 C 378 172, 376 186, 368 200" class="pathway-flow" stroke="#7c3aed" stroke-width="4" />
+
+            <path id="trackSag_vmPFC_Sub" d="M 358 220 C 344 236, 326 248, 306 254" class="pathway-base" stroke="#9333ea" stroke-width="3.2" opacity="0.3" />
+            <path d="M 358 220 C 344 236, 326 248, 306 254" class="pathway-flow" stroke="#9333ea" stroke-width="3.6" />
+          </g>
+
+          <g id="sagStage5Paths">
+            <path id="trackSag_vmPFC_HIPP" d="M 350 220 C 334 234, 318 242, 300 244" class="pathway-base" stroke="#059669" stroke-width="3.6" opacity="0.34" />
+            <path d="M 350 220 C 334 234, 318 242, 300 244" class="pathway-flow" stroke="#059669" stroke-width="4" marker-end="url(#sagArrowEmerald)" />
+
+            <path id="trackSag_HIPP_AI" d="M 262 240 C 236 234, 212 222, 192 206" class="pathway-base" stroke="#059669" stroke-width="3" stroke-dasharray="4 3" opacity="0.32" />
+            <path d="M 262 240 C 236 234, 212 222, 192 206" class="pathway-flow" stroke="#059669" stroke-width="3.4" />
+          </g>
+
+          <g id="sagStage6Paths">
+            <path id="trackSag_HIPP_mPFC" d="M 284 236 C 310 206, 336 176, 360 154" class="pathway-base" stroke="#f59e0b" stroke-width="3.5" opacity="0.35" />
+            <path d="M 284 236 C 310 206, 336 176, 360 154" class="pathway-flow" stroke="#f59e0b" stroke-width="4" marker-end="url(#sagArrowAmber)" />
+
+            <path id="trackSag_HIPP_vmPFC_Cmp" d="M 298 242 C 318 236, 336 226, 350 218" class="pathway-base" stroke="#f59e0b" stroke-width="3.2" stroke-dasharray="4 3" opacity="0.35" />
+            <path d="M 298 242 C 318 236, 336 226, 350 218" class="pathway-flow" stroke="#f59e0b" stroke-width="3.6" marker-end="url(#sagArrowAmber)" />
+
+            <text x="334" y="192" text-anchor="middle" class="fill-amber-900 text-[8px] font-extrabold">
+              6A: Comparator
+            </text>
+
+            <path id="trackSag_Action_ACC" d="M 356 140 C 330 122, 306 114, 288 112" class="pathway-base" stroke="#ea580c" stroke-width="3.5" opacity="0.35" />
+            <path d="M 356 140 C 330 122, 306 114, 288 112" class="pathway-flow" stroke="#ea580c" stroke-width="4" marker-end="url(#sagArrowOrange)" />
+
+            <path id="trackSag_ACC_Autonomic" d="M 254 118 C 228 176, 212 242, 196 294" class="pathway-base" stroke="#ea580c" stroke-width="3.2" stroke-dasharray="4 3" opacity="0.35" />
+            <path d="M 254 118 C 228 176, 212 242, 196 294" class="pathway-flow" stroke="#ea580c" stroke-width="3.6" marker-end="url(#sagArrowOrange)" />
+
+            <path id="trackSag_ACC_Premotor" d="M 256 94 C 246 82, 238 74, 230 66" class="pathway-base" stroke="#ea580c" stroke-width="3.4" opacity="0.35" />
+            <path d="M 256 94 C 246 82, 238 74, 230 66" class="pathway-flow" stroke="#ea580c" stroke-width="3.8" marker-end="url(#sagArrowOrange)" />
+          </g>
+
+          <g id="sagParticleLayer" pointer-events="none"></g>
+
+          <!-- Anatomical Hub Nodes -->
+          <g class="brain-node" data-node="amygdala" transform="translate(246, 226)">
+            <circle class="pulse-ring" r="16" fill="none" stroke="#d97706" stroke-width="2.4" opacity="0" />
+            <circle r="13.5" fill="#fef3c7" stroke="#d97706" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-amber-950 text-[8.8px] font-extrabold">Amyg</text>
+            <text x="-4" y="23" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">Amygdala</text>
+          </g>
+
+          <g class="brain-node" data-node="hipp" transform="translate(280, 244)">
+            <circle class="pulse-ring" r="17" fill="none" stroke="#059669" stroke-width="2.4" opacity="0" />
+            <rect x="-18" y="-10.5" width="36" height="21" rx="10.5" fill="#d1fae5" stroke="#059669" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-emerald-950 text-[9px] font-extrabold">HIPP</text>
+            <text x="14" y="22" text-anchor="middle" class="fill-emerald-950 text-[9.5px] font-bold">HIPP Store</text>
+          </g>
+
+          <g class="brain-node" data-node="ai" transform="translate(184, 190)">
+            <circle class="pulse-ring" r="19" fill="none" stroke="#0d9488" stroke-width="2.4" opacity="0" />
+            <ellipse rx="19" ry="12.5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-teal-950 text-[9.5px] font-extrabold">AI (1st)</text>
+          </g>
+
+          <g class="brain-node" data-node="acc" transform="translate(268, 106)">
+            <circle class="pulse-ring" r="19" fill="none" stroke="#0284c7" stroke-width="2.4" opacity="0" />
+            <rect x="-25" y="-12" width="50" height="24" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-sky-950 text-[9.5px] font-extrabold">ACC (2nd)</text>
+          </g>
+
+          <g class="brain-node" data-node="vens" transform="translate(324, 120)">
+            <circle class="pulse-ring" r="15" fill="none" stroke="#e11d48" stroke-width="2.4" opacity="0" />
+            <polygon points="0,-12 10.5,0 0,12 -10.5,0" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2" />
+            <text y="3" text-anchor="middle" class="fill-rose-950 text-[8.5px] font-extrabold">VEN</text>
+            <text x="6" y="-15" text-anchor="middle" class="fill-rose-800 text-[9px] font-bold">VENs</text>
+          </g>
+
+          <g class="brain-node" data-node="rtpj" transform="translate(314, 134)">
+            <circle class="pulse-ring" r="15" fill="none" stroke="#4f46e5" stroke-width="2.2" opacity="0" />
+            <circle r="12.5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+            <text y="3" text-anchor="middle" class="fill-indigo-950 text-[8.2px] font-extrabold">rTPJ</text>
+          </g>
+
+          <g class="brain-node" data-node="mpfc" transform="translate(374, 142)">
+            <circle class="pulse-ring" r="19" fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0" />
+            <rect x="-23" y="-12" width="46" height="24" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-violet-950 text-[10px] font-extrabold">mPFC</text>
+            <text x="16" y="-16" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">mPFC (4A)</text>
+          </g>
+
+          <g class="brain-node" data-node="vmpfc" transform="translate(366, 208)">
+            <circle class="pulse-ring" r="20" fill="none" stroke="#9333ea" stroke-width="2.4" opacity="0" />
+            <rect x="-26" y="-12" width="52" height="24" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-purple-950 text-[10px] font-extrabold">vmPFC</text>
+            <text x="18" y="22" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">vmPFC (4B)</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- RIGHT COLUMN (1fr): Lateral Opercula-Retracted View SVG -->
+      <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-xs p-3 flex flex-col">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-extrabold uppercase tracking-wide text-slate-900">
+            B. Lateral Opercula-Retracted View
+          </span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-800">
+            Exposed Insula, rTPJ &amp; Action Outputs
+          </span>
+        </div>
+
+        <svg id="lateralSvg" viewBox="0 0 460 390" style="width: 100%;" class="h-auto flex-1 select-none" role="img"
+          aria-label="Lateral Opercula-Retracted Brain View showing Anterior Insula AI first, ACC second, Layer V VENs, rTPJ, mPFC, vmPFC, HIPP Comparator, and Action Output">
+          <defs>
+            <marker id="latArrowTeal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0d9488" />
+            </marker>
+            <marker id="latArrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+            </marker>
+            <marker id="latArrowSky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+            </marker>
+            <marker id="latArrowIndigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#4f46e5" />
+            </marker>
+            <marker id="latArrowEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+            </marker>
+            <marker id="latArrowOrange" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#ea580c" />
+            </marker>
+          </defs>
+
+          <!-- Lateral Brain Outline -->
+          <path d="M 46 206
+                   C 36 148, 70 86, 134 60
+                   C 200 34, 290 38, 352 80
+                   C 408 116, 428 178, 412 230
+                   C 400 266, 360 284, 316 282
+                   C 288 280, 260 266, 236 264
+                   C 206 262, 176 284, 140 286
+                   C 92 288, 56 254, 46 206 Z"
+                fill="#ffffff" stroke="#334155" stroke-width="3.8" stroke-linejoin="round" />
+
+          <!-- Lateral Cerebellum -->
+          <path d="M 310 284
+                   C 320 322, 364 342, 400 326
+                   C 424 314, 426 278, 406 250
+                   C 382 274, 348 284, 310 284 Z"
+                fill="#f1f5f9" stroke="#475569" stroke-width="2.8" stroke-linejoin="round" />
+
+          <!-- Retracted Opercula Window -->
+          <path d="M 132 152
+                   C 152 122, 222 120, 254 150
+                   C 274 170, 270 210, 238 226
+                   C 204 242, 148 234, 130 206
+                   C 118 188, 120 168, 132 152 Z"
+                fill="#f8fafc" stroke="#334155" stroke-width="2.6" stroke-dasharray="5 3" />
+          <text x="194" y="116" text-anchor="middle" class="fill-slate-700 text-[9px] font-bold">
+            Retracted Opercula (Insula)
+          </text>
+
+          <!-- Dual Action Output Boxes (Stage 6B) -->
+          <rect x="64" y="294" width="124" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="126" y="309" text-anchor="middle" class="fill-orange-950 text-[8.5px] font-extrabold">
+            1. Autonomic Readiness
+          </text>
+
+          <rect x="238" y="42" width="154" height="24" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+          <text x="315" y="57" text-anchor="middle" class="fill-orange-950 text-[8.5px] font-extrabold">
+            2. Premotor / Goal-Directed Action
+          </text>
+
+          <!-- EXTERNAL INPUT TRACKS (LATERAL) -->
+          <g id="latExternalPaths">
+            <path id="trackLatExt1" d="M 392 194 C 354 178, 320 164, 300 158" class="pathway-base" stroke="#4f46e5" stroke-width="3.2" opacity="0.32" />
+            <path d="M 392 194 C 354 178, 320 164, 300 158" class="pathway-flow" stroke="#4f46e5" stroke-width="3.6" marker-end="url(#latArrowIndigo)" />
+
+            <path id="trackLatExt2" d="M 300 158 C 258 170, 220 178, 184 184" class="pathway-base" stroke="#4f46e5" stroke-width="3.2" opacity="0.32" />
+            <path d="M 300 158 C 258 170, 220 178, 184 184" class="pathway-flow" stroke="#4f46e5" stroke-width="3.6" marker-end="url(#latArrowIndigo)" />
+
+            <text x="352" y="218" text-anchor="middle" class="fill-indigo-800 text-[9.5px] font-bold">
+              Sensory / Mirror &rarr; AI
+            </text>
+          </g>
+
+          <g id="latStage2Paths">
+            <path id="trackLatAI_ACC" d="M 164 170 C 162 138, 172 108, 192 88" class="pathway-base" stroke="#0284c7" stroke-width="3.4" opacity="0.32" />
+            <path d="M 164 170 C 162 138, 172 108, 192 88" class="pathway-flow" stroke="#0284c7" stroke-width="3.8" marker-end="url(#latArrowSky)" />
+          </g>
+
+          <g id="latStage3Paths">
+            <path id="trackLatVEN_rTPJ" d="M 186 180 C 228 164, 260 154, 292 148" class="pathway-base" stroke="#f43f5e" stroke-width="3.5" opacity="0.3" />
+            <path d="M 186 180 C 228 164, 260 154, 292 148" class="pathway-flow fast-ven" stroke="#f43f5e" stroke-width="4" />
+
+            <path id="trackLatVEN_mPFC" d="M 196 82 C 160 84, 128 92, 108 102" class="pathway-base" stroke="#e11d48" stroke-width="3.4" opacity="0.3" />
+            <path d="M 196 82 C 160 84, 128 92, 108 102" class="pathway-flow fast-ven" stroke="#e11d48" stroke-width="3.8" />
+          </g>
+
+          <g id="latStage4Paths">
+            <path id="trackLat_rTPJ_mPFC" d="M 290 140 C 230 120, 170 108, 118 104" class="pathway-base" stroke="#4f46e5" stroke-width="3.2" opacity="0.3" />
+            <path d="M 290 140 C 230 120, 170 108, 118 104" class="pathway-flow" stroke="#4f46e5" stroke-width="3.6" />
+
+            <path id="trackLat_mPFC_vmPFC" d="M 92 118 C 84 140, 80 158, 80 176" class="pathway-base" stroke="#7c3aed" stroke-width="3.6" opacity="0.32" />
+            <path d="M 92 118 C 84 140, 80 158, 80 176" class="pathway-flow" stroke="#7c3aed" stroke-width="4" />
+          </g>
+
+          <g id="latStage5Paths">
+            <path id="trackLat_vmPFC_HIPP" d="M 100 192 C 142 216, 182 234, 215 244" class="pathway-base" stroke="#059669" stroke-width="3.6" opacity="0.34" />
+            <path d="M 100 192 C 142 216, 182 234, 215 244" class="pathway-flow" stroke="#059669" stroke-width="4" marker-end="url(#latArrowEmerald)" />
+          </g>
+
+          <g id="latStage6Paths">
+            <path id="trackLat_HIPP_mPFC" d="M 222 238 C 178 202, 136 160, 108 116" class="pathway-base" stroke="#f59e0b" stroke-width="3.5" opacity="0.35" />
+            <path d="M 222 238 C 178 202, 136 160, 108 116" class="pathway-flow" stroke="#f59e0b" stroke-width="4" marker-end="url(#latArrowAmber)" />
+
+            <path id="trackLat_HIPP_vmPFC_Cmp" d="M 216 248 C 172 236, 132 216, 102 198" class="pathway-base" stroke="#f59e0b" stroke-width="3.2" stroke-dasharray="4 3" opacity="0.35" />
+            <path d="M 216 248 C 172 236, 132 216, 102 198" class="pathway-flow" stroke="#f59e0b" stroke-width="3.6" marker-end="url(#latArrowAmber)" />
+
+            <text x="150" y="216" text-anchor="middle" class="fill-amber-900 text-[8px] font-extrabold">
+              6A: Comparator
+            </text>
+
+            <path id="trackLat_mPFC_ACC_Out" d="M 118 96 C 144 86, 166 80, 182 78" class="pathway-base" stroke="#ea580c" stroke-width="3.5" opacity="0.35" />
+            <path d="M 118 96 C 144 86, 166 80, 182 78" class="pathway-flow" stroke="#ea580c" stroke-width="4" marker-end="url(#latArrowOrange)" />
+
+            <path id="trackLat_ACC_Autonomic" d="M 192 88 C 166 154, 146 226, 130 294" class="pathway-base" stroke="#ea580c" stroke-width="3.2" stroke-dasharray="4 3" opacity="0.35" />
+            <path d="M 192 88 C 166 154, 146 226, 130 294" class="pathway-flow" stroke="#ea580c" stroke-width="3.6" marker-end="url(#latArrowOrange)" />
+
+            <path id="trackLat_ACC_Premotor" d="M 231 74 C 254 66, 276 62, 294 66" class="pathway-base" stroke="#ea580c" stroke-width="3.4" opacity="0.35" />
+            <path d="M 231 74 C 254 66, 276 62, 294 66" class="pathway-flow" stroke="#ea580c" stroke-width="3.8" marker-end="url(#latArrowOrange)" />
+          </g>
+
+          <g id="latParticleLayer" pointer-events="none"></g>
+
+          <!-- Lateral Nodes -->
+          <g class="brain-node" data-node="ai" transform="translate(166, 186)">
+            <circle class="pulse-ring" r="21" fill="none" stroke="#0d9488" stroke-width="2.4" opacity="0" />
+            <ellipse rx="23" ry="14.5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-teal-950 text-[10px] font-extrabold">AI (1st)</text>
+            <text x="0" y="27" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">Anterior Insula</text>
+          </g>
+
+          <g class="brain-node" data-node="acc" transform="translate(206, 76)">
+            <circle class="pulse-ring" r="18" fill="none" stroke="#0284c7" stroke-width="2.4" opacity="0" />
+            <rect x="-25" y="-11" width="50" height="22" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2" />
+            <text y="3.5" text-anchor="middle" class="fill-sky-950 text-[9px] font-extrabold">ACC (2nd)</text>
+          </g>
+
+          <g class="brain-node" data-node="vens" transform="translate(236, 162)">
+            <circle class="pulse-ring" r="15" fill="none" stroke="#e11d48" stroke-width="2.4" opacity="0" />
+            <polygon points="0,-12 10.5,0 0,12 -10.5,0" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2" />
+            <text y="3" text-anchor="middle" class="fill-rose-950 text-[8.5px] font-extrabold">VEN</text>
+            <text x="0" y="22" text-anchor="middle" class="fill-rose-800 text-[9px] font-bold">VENs</text>
+          </g>
+
+          <g class="brain-node" data-node="rtpj" transform="translate(306, 148)">
+            <circle class="pulse-ring" r="20" fill="none" stroke="#4f46e5" stroke-width="2.4" opacity="0" />
+            <circle r="17" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-indigo-950 text-[10px] font-extrabold">rTPJ</text>
+            <text x="10" y="-21" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">rTPJ</text>
+          </g>
+
+          <g class="brain-node" data-node="mpfc" transform="translate(98, 104)">
+            <circle class="pulse-ring" r="18" fill="none" stroke="#7c3aed" stroke-width="2.4" opacity="0" />
+            <rect x="-22" y="-11" width="44" height="22" rx="11" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.2" />
+            <text y="3.5" text-anchor="middle" class="fill-violet-950 text-[9.5px] font-extrabold">mPFC</text>
+            <text x="0" y="-15" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">mPFC (4A)</text>
+          </g>
+
+          <g class="brain-node" data-node="vmpfc" transform="translate(82, 186)">
+            <circle class="pulse-ring" r="19" fill="none" stroke="#9333ea" stroke-width="2.4" opacity="0" />
+            <rect x="-24" y="-11" width="48" height="22" rx="11" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.2" />
+            <text y="3.5" text-anchor="middle" class="fill-purple-950 text-[9.5px] font-extrabold">vmPFC</text>
+            <text x="0" y="21" text-anchor="middle" class="fill-slate-800 text-[9.5px] font-bold">vmPFC (4B)</text>
+          </g>
+
+          <g class="brain-node" data-node="hipp" transform="translate(238, 246)">
+            <circle class="pulse-ring" r="18" fill="none" stroke="#059669" stroke-width="2.4" opacity="0" />
+            <rect x="-21" y="-11" width="42" height="22" rx="11" fill="#d1fae5" stroke="#059669" stroke-width="2.4" />
+            <text y="3.5" text-anchor="middle" class="fill-emerald-950 text-[9px] font-extrabold">HIPP</text>
+            <text x="0" y="22" text-anchor="middle" class="fill-emerald-950 text-[9.5px] font-bold">HIPP Store</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. NON-OVERLAPPING 3x2 STAGE CARDS + STAGE 0 TOGGLE (STAGES 0-6) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Part B Sequential Cascade &amp; Worked Example Stages (Click Any Card to Jump)
+        </span>
+        <button type="button" data-stage="0"
+          class="stage-card px-3 py-1.5 rounded-lg border border-indigo-300 bg-indigo-50 hover:border-indigo-600 text-xs font-bold text-indigo-950">
+          Stage 0: External Sensory &amp; Mirror/STS Cue Arrival
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button type="button" data-stage="1"
+          class="stage-card text-left p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:border-amber-400 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-amber-800">Stage 1 &bull; Salience Detection</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-950">Amygdala</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Visual and auditory cues of another person slumped in heat trigger rapid amygdala salience detection in posture and facial tension.
+          </p>
+        </button>
+
+        <button type="button" data-stage="2"
+          class="stage-card text-left p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:border-teal-400 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-teal-800">Stage 2 &bull; AI (1st) &rarr; ACC (2nd)</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-950">Shared Hub</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Perceptual and mirror pathways route kinematic cues into Anterior Insula (AI) first—engaging somatic primitives—then relay priority to ACC second.
+          </p>
+        </button>
+
+        <button type="button" data-stage="3"
+          class="stage-card text-left p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:border-rose-400 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-rose-800">Stage 3 &bull; Staggered VEN Relay</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-950">3A &rarr; 3B Offset</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Sub-phase 3A: AI fires fast Layer V VEN projection to rTPJ first; Sub-phase 3B: milliseconds later, ACC fires VEN projection to mPFC second.
+          </p>
+        </button>
+
+        <button type="button" data-stage="4"
+          class="stage-card text-left p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:border-violet-400 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-violet-800">Stage 4 &bull; rTPJ &rarr; mPFC &rarr; vmPFC</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-950">Sequential 4A&ndash;4C</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            Sub-phase 4A: rTPJ attributes external person &amp; mPFC models heat distress context first; Sub-phase 4B&ndash;4C: relays sequentially to vmPFC for relational valuation.
+          </p>
+        </button>
+
+        <button type="button" data-stage="5"
+          class="stage-card text-left p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:border-emerald-400 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-emerald-800">Stage 5 &bull; HIPP Pattern Query</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-950">CA3 / CA1 Match</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            vmPFC routes the integrated external profile directly into HIPP Store to match observed cues against the stored Part A heat-deficit reference template.
+          </p>
+        </button>
+
+        <button type="button" data-stage="6"
+          class="stage-card text-left p-4 rounded-xl border border-orange-300 bg-orange-50/40 hover:border-orange-500 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wide text-orange-800">Stage 6 &bull; 6A Comparator &rarr; 6B Action</span>
+            <span class="text-[10.5px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-950">Dual Outputs</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed">
+            <strong>6A:</strong> HIPP retrieves Part A template to mPFC (causal fit) &amp; vmPFC (expected value vs. effort/safety cost). <strong>6B:</strong> vmPFC&ndash;ACC&ndash;striatal/premotor arbitration scales (1) Autonomic Readiness and executes (2) Premotor / Goal-Directed Action.
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- CORE ARCHITECTURAL CONCLUSION BANNER -->
+    <section aria-label="Core Architectural Conclusion" class="bg-slate-900 text-white border-2 border-indigo-500/70 rounded-2xl p-5 sm:p-7 shadow-md">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-indigo-300 mb-1.5">
+        Core Architectural Conclusion
+      </div>
+      <p class="serif-heading text-lg sm:text-2xl font-bold leading-snug text-white">
+        Both Internal And External Cues Are Processed Through The Same Shared Neural Architecture&mdash;With Cultural And Contextual Factors Modulating Appraisal And Expression Rather Than Operating Separate Anatomical Systems.
+      </p>
+    </section>
+
+    <!-- BOTTOM STRUCTURE INSPECTOR BAR -->
+    <aside class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 sm:p-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-100 pb-3 mb-3.5">
+        <div>
+          <span id="inspectorCategory" class="text-[10.5px] uppercase tracking-wider font-extrabold text-indigo-700 block">
+            Structure Inspector &bull; Part B Shared Circuit Reuse &amp; Action
+          </span>
+          <h2 id="inspectorTitle" class="serif-heading text-base sm:text-lg font-bold text-slate-900">
+            External Cue Evaluation &amp; Coordinated Action Architecture (Stages 0&ndash;6)
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="structurePills">
+          <button type="button" data-node="amygdala" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100">Amygdala</button>
+          <button type="button" data-node="ai" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100">AI (1st)</button>
+          <button type="button" data-node="acc" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-900 border border-sky-200 hover:bg-sky-100">ACC (2nd)</button>
+          <button type="button" data-node="vens" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100">VENs</button>
+          <button type="button" data-node="rtpj" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 hover:bg-indigo-100">rTPJ</button>
+          <button type="button" data-node="mpfc" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-violet-50 text-violet-900 border border-violet-200 hover:bg-violet-100">mPFC</button>
+          <button type="button" data-node="vmpfc" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-50 text-purple-900 border border-purple-200 hover:bg-purple-100">vmPFC</button>
+          <button type="button" data-node="hipp" class="struct-pill px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100">HIPP</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs sm:text-sm text-slate-700">
+        <div class="lg:col-span-6">
+          <p id="inspectorDescription" class="leading-relaxed">
+            Click any structure node in either brain view or any button above to inspect its role in <strong>Part B (External Cue Evaluation &amp; Action Selection)</strong>. External sensory cues reuse the shared AI &rarr; ACC &rarr; VENs &rarr; rTPJ &rarr; mPFC &rarr; vmPFC circuit before querying HIPP in Stage 5 &amp; 6A.
+          </p>
+        </div>
+        <div class="lg:col-span-6 bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs space-y-1.5">
+          <div>
+            <span class="font-bold text-slate-900">Part B Sequential Mechanism: </span>
+            <span id="inspectorMechanism">
+              External cue entry (Stage 0) &rarr; Amygdala salience (Stage 1) &rarr; Shared AI first &amp; ACC second (Stage 2) &rarr; Staggered VEN relay 3A &rarr; 3B (Stage 3) &rarr; rTPJ external attribution &rarr; mPFC &rarr; vmPFC (Stage 4) &rarr; HIPP pattern query (Stage 5) &rarr; 6A HIPP&ndash;PFC comparison &rarr; 6B Autonomic Readiness + Premotor / Goal-Directed Action.
+            </span>
+          </div>
+          <div>
+            <span class="font-bold text-slate-900">Key References: </span>
+            <span id="inspectorCitations" class="italic text-slate-600">
+              Allman et al. (2005, 2010); Singer et al. (2004); Decety &amp; Lamm (2007); Roy, Shohamy, &amp; Wager (2012); Preston &amp; Eichenbaum (2013).
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    (function () {
+      const NODE_DATA = {
+        amygdala: {
+          category: 'Subcortical Salience Hub • Stage 1',
+          title: 'Amygdala (Amyg)',
+          description: 'Detects salient external distress cues in posture, breathing, and facial tension, priming rapid autonomic alertness while relaying salience signals to AI.',
+          mechanism: 'Flags observed distress cues within milliseconds so downstream cortical hubs prioritize the social signal.',
+          citations: 'LeDoux (2000); Phelps & LeDoux (2005).',
+          stage: 1
+        },
+        ai: {
+          category: 'Shared Interoceptive & Mirror Resonance Hub • Stage 2a',
+          title: 'Anterior Insula (AI — Receives First)',
+          description: 'Receives perceptual and mirror/STS kinematic cues FIRST across both views, engaging somatic primitives of heat and fatigue grounded in prior Part A bodily experience.',
+          mechanism: 'Translates observed physical distress into a felt somatic resonance before relaying priority signals to ACC.',
+          citations: 'Craig (2009); Singer et al. (2004); Critchley et al. (2004).',
+          stage: 2
+        },
+        acc: {
+          category: 'Salience Priority & Action Dispatch Hub • Stage 2b & 6B',
+          title: 'Anterior Cingulate Cortex (ACC — Receives Second)',
+          description: 'Receives the integrated state from AI second to assign urgent priority (Stage 2b) and later executes dual output dispatch in Stage 6B after comparator validation.',
+          mechanism: 'Links salience registration with premotor and autonomic mobilization.',
+          citations: 'Seeley et al. (2007); Menon & Uddin (2010); Shackman et al. (2011).',
+          stage: 2
+        },
+        vens: {
+          category: 'Long-Range Projection Bridge • Stage 3 (3A → 3B)',
+          title: 'von Economo Neurons (Layer V VENs)',
+          description: 'Large Layer V bipolar projection neurons concentrated in AI and ACC with thick, fast-conducting axons that relay salience signals to outer cortex in two staggered beats.',
+          mechanism: 'Sub-phase 3A: AI VENs project toward rTPJ first (external source attribution); Sub-phase 3B: milliseconds later, ACC VENs fire toward mPFC second. Expand postnatally from ~15% at birth to ~100% around age four.',
+          citations: 'Allman et al. (2005, 2010); Watson et al. (2006).',
+          stage: 3
+        },
+        rtpj: {
+          category: 'Self–Other Boundary & External Attribution Hub • Stage 4a',
+          title: 'Right Temporoparietal Junction (rTPJ)',
+          description: 'Differentiates external social cues from internal bodily states, tagging the heat distress as belonging to the other person rather than oneself.',
+          mechanism: 'Prevents emotional contagion confusion so shared AI–ACC activation supports clear perspective-taking.',
+          citations: 'Decety & Lamm (2007); Frith & Frith (2006).',
+          stage: 4
+        },
+        mpfc: {
+          category: 'Situational & Causal Modeling Hub • Sub-Phase 4A & 6A',
+          title: 'Medial Prefrontal Cortex (mPFC — Context First)',
+          description: 'Models the external person’s situation first (heat exhaustion and need for water, Sub-phase 4A) and verifies causal/action-outcome fit with HIPP in Sub-phase 6A.',
+          mechanism: 'Constructs causal and relational inferences before relaying downward to vmPFC.',
+          citations: 'Frith & Frith (2006); Roy, Shohamy, & Wager (2012).',
+          stage: 4
+        },
+        vmpfc: {
+          category: 'Relational & Survival Valuation Hub • Sub-Phases 4B–4C & 6A',
+          title: 'Ventromedial Prefrontal Cortex (vmPFC — Valuation Second)',
+          description: 'Receives the modeled state sequentially from mPFC, assigns relational/survival significance, queries HIPP in Stage 5, and weighs expected helping benefit against effort/safety cost in Stage 6A.',
+          mechanism: 'Arbitrates value-based action selection alongside mPFC, ACC, and striatal/premotor circuits.',
+          citations: 'Roy, Shohamy, & Wager (2012); Qin & Northoff (2011).',
+          stage: 4
+        },
+        hipp: {
+          category: 'Hippocampal Pattern-Completion Index • Stage 5 & 6A',
+          title: 'Hippocampus & Cortical Schema Store (HIPP)',
+          description: 'Matches the incoming external cue profile against the stored Part A reference template via CA3/CA1 pattern completion (Stage 5 & 6A).',
+          mechanism: 'Reinstates stored first-person knowledge (dry throat + slumped fatigue = urgent hydration deficit) to mPFC and vmPFC so executive arbitration can dispatch (1) Autonomic Readiness and (2) Premotor / Goal-Directed Action in Stage 6B.',
+          citations: 'Squire & Zola-Morgan (1991); McClelland et al. (1995); Preston & Eichenbaum (2013).',
+          stage: 6
+        }
+      };
+
+      const PART_B_STEPS = {
+        overview: '<strong>Recognizing Heat Distress &amp; Coordinated Action (Stages 0&ndash;6):</strong> Observing a person slumped with dry lips engages shared circuitry, matches against HIPP Store (6A), and dispatches (1) Autonomic Readiness and (2) Premotor / Goal-Directed Action (6B).',
+        0: '<strong>Stage 0 (External Stimulus &amp; Mirror/STS Entry):</strong> Visual and auditory cues of a person slumped with labored breathing enter perceptual and mirror/STS pathways.',
+        1: '<strong>Stage 1 (Amygdala Salience):</strong> Subcortical salience circuits register distress cues in posture and facial tension, priming alertness.',
+        2: '<strong>Stage 2 (Shared AI 1st &rarr; ACC 2nd):</strong> Perceptual and mirror pathways route kinematic cues into <strong>AI first</strong>—engaging somatic primitives of heat/fatigue—and relay to <strong>ACC second</strong>.',
+        3: '<strong>Stage 3 (Staggered Layer V VEN Relay):</strong> <strong>3A:</strong> AI initiates fast VEN projection to <strong>rTPJ</strong> first (external source attribution); <strong>3B:</strong> milliseconds later, ACC fires VEN projection to <strong>mPFC</strong> second.',
+        4: '<strong>Stage 4 (rTPJ &rarr; mPFC &rarr; vmPFC):</strong> <strong>4A:</strong> rTPJ attributes external person &amp; mPFC models heat distress first; <strong>4B&ndash;4C:</strong> mPFC relays sequentially to vmPFC for relational valuation.',
+        5: '<strong>Stage 5 (Direct vmPFC &rarr; HIPP Pattern Query):</strong> vmPFC routes the integrated external profile directly into <strong>HIPP Store</strong> to trigger CA3/CA1 pattern completion against the Part A template.',
+        6: '<strong>Stage 6 (6A Comparator &rarr; 6B Dual Action Outputs):</strong> <strong>6A:</strong> HIPP reinstates stored Part A template to <strong>mPFC</strong> (causal/action-outcome fit) &amp; <strong>vmPFC</strong> (expected value vs. effort/safety cost). <strong>6B:</strong> <strong>vmPFC&ndash;ACC&ndash;striatal/premotor</strong> circuits arbitrate metabolic fuel and action gating to drive: <strong>(1) Autonomic Readiness</strong> + <strong>(2) Premotor / Goal-Directed Action</strong> (bringing water and shade when safe).'
+      };
+
+      let currentStage = 0;
+      let isPlaying = false;
+      let stageDurationMs = 23000;
+      let stageElapsedMs = 0;
+      let lastTimestamp = null;
+      let rafId = null;
+
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const playIcon = document.getElementById('playIcon');
+      const playLabel = document.getElementById('playLabel');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnReset = document.getElementById('btnReset');
+      const btnSpeed01 = document.getElementById('btnSpeed01');
+      const btnSpeed025 = document.getElementById('btnSpeed025');
+      const btnSpeed05 = document.getElementById('btnSpeed05');
+      const btnSpeed1 = document.getElementById('btnSpeed1');
+
+      const exampleText = document.getElementById('exampleText');
+      const stageBadge = document.getElementById('stageBadge');
+      const stageProgressBar = document.getElementById('stageProgressBar');
+      const flowPills = document.querySelectorAll('.flow-pill');
+
+      const sagStage1to2Paths = document.getElementById('sagStage1to2Paths');
+      const sagStage2Paths = document.getElementById('sagStage2Paths');
+      const sagStage3Paths = document.getElementById('sagStage3Paths');
+      const sagStage4Paths = document.getElementById('sagStage4Paths');
+      const sagStage5Paths = document.getElementById('sagStage5Paths');
+      const sagStage6Paths = document.getElementById('sagStage6Paths');
+
+      const latStage2Paths = document.getElementById('latStage2Paths');
+      const latStage3Paths = document.getElementById('latStage3Paths');
+      const latStage4Paths = document.getElementById('latStage4Paths');
+      const latStage5Paths = document.getElementById('latStage5Paths');
+      const latStage6Paths = document.getElementById('latStage6Paths');
+
+      const stimParticleLayer = document.getElementById('stimParticleLayer');
+      const sagParticleLayer = document.getElementById('sagParticleLayer');
+      const latParticleLayer = document.getElementById('latParticleLayer');
+
+      const stageCards = document.querySelectorAll('.stage-card');
+      const brainNodes = document.querySelectorAll('.brain-node');
+      const structPills = document.querySelectorAll('.struct-pill');
+
+      const inspectorCategory = document.getElementById('inspectorCategory');
+      const inspectorTitle = document.getElementById('inspectorTitle');
+      const inspectorDescription = document.getElementById('inspectorDescription');
+      const inspectorMechanism = document.getElementById('inspectorMechanism');
+      const inspectorCitations = document.getElementById('inspectorCitations');
+
+      function clearParticles() {
+        if (stimParticleLayer) stimParticleLayer.innerHTML = '';
+        if (sagParticleLayer) sagParticleLayer.innerHTML = '';
+        if (latParticleLayer) latParticleLayer.innerHTML = '';
+      }
+
+      function setActiveNodes(nodeKeys, showPulse) {
+        brainNodes.forEach((nodeEl) => {
+          const key = nodeEl.getAttribute('data-node');
+          const active = nodeKeys.includes(key);
+          const pulse = nodeEl.querySelector('.pulse-ring');
+          nodeEl.style.opacity = active ? '1' : '0.3';
+          if (pulse) {
+            pulse.style.opacity = active && showPulse ? '0.85' : '0';
+          }
+        });
+      }
+
+      function renderStage(stage, specificNodeKey) {
+        exampleText.innerHTML = stage >= 0 && PART_B_STEPS[stage] ? PART_B_STEPS[stage] : PART_B_STEPS.overview;
+
+        if (stage < 0) {
+          stageBadge.textContent = 'Overview: All Shared & Action Circuits Active (Stages 0–6)';
+        } else if (stage === 0) {
+          stageBadge.textContent = 'Stage 0 of 6: External Sensory & Mirror/STS Cue Entry';
+        } else if (stage === 3) {
+          stageBadge.textContent = 'Stage 3 of 6: Sub-Phase 3A (AI -> rTPJ First)';
+        } else if (stage === 4) {
+          stageBadge.textContent = 'Stage 4 of 6: Sub-Phase 4A (rTPJ & mPFC Context First)';
+        } else if (stage === 6) {
+          stageBadge.textContent = 'Stage 6 of 6: Sub-Phase 6A (HIPP → mPFC/vmPFC Comparator)';
+        } else {
+          stageBadge.textContent = `Stage ${stage} of 6`;
+        }
+
+        flowPills.forEach((pill) => {
+          const pStage = Number(pill.getAttribute('data-flow-pill'));
+          if (pStage === stage) {
+            pill.className = 'flow-pill px-2.5 py-1 rounded bg-indigo-500 text-white border border-indigo-300 shadow-xs';
+          } else {
+            pill.className = 'flow-pill px-2.5 py-1 rounded bg-slate-800 text-slate-200 border border-slate-700 hover:border-indigo-400';
+          }
+        });
+
+        stageCards.forEach((card) => {
+          const s = Number(card.getAttribute('data-stage'));
+          if (s === stage) {
+            card.classList.add('ring-2', 'ring-indigo-700', 'bg-indigo-50/70');
+          } else {
+            card.classList.remove('ring-2', 'ring-indigo-700', 'bg-indigo-50/70');
+          }
+        });
+
+        if (stage < 0) {
+          sagStage1to2Paths.style.opacity = '1';
+          sagStage2Paths.style.opacity = '1';
+          sagStage3Paths.style.opacity = '1';
+          sagStage4Paths.style.opacity = '1';
+          sagStage5Paths.style.opacity = '1';
+          sagStage6Paths.style.opacity = '1';
+
+          latStage2Paths.style.opacity = '1';
+          latStage3Paths.style.opacity = '1';
+          latStage4Paths.style.opacity = '1';
+          latStage5Paths.style.opacity = '1';
+          latStage6Paths.style.opacity = '1';
+        } else {
+          sagStage1to2Paths.style.opacity = stage === 1 || stage === 2 ? '1' : '0.2';
+          sagStage2Paths.style.opacity = stage === 2 ? '1' : '0.2';
+          sagStage3Paths.style.opacity = stage === 3 ? '1' : '0.2';
+          sagStage4Paths.style.opacity = stage === 4 ? '1' : '0.2';
+          sagStage5Paths.style.opacity = stage === 5 || stage === 6 ? '1' : '0.2';
+          sagStage6Paths.style.opacity = stage === 6 ? '1' : '0.2';
+
+          latStage2Paths.style.opacity = stage === 2 ? '1' : '0.2';
+          latStage3Paths.style.opacity = stage === 3 ? '1' : '0.2';
+          latStage4Paths.style.opacity = stage === 4 ? '1' : '0.2';
+          latStage5Paths.style.opacity = stage === 5 || stage === 6 ? '1' : '0.2';
+          latStage6Paths.style.opacity = stage === 6 ? '1' : '0.2';
+        }
+
+        const allNodes = ['amygdala', 'ai', 'acc', 'vens', 'rtpj', 'mpfc', 'vmpfc', 'hipp'];
+        const stageNodeMap = {
+          '-1': allNodes,
+          '0': ['ai'],
+          '1': ['amygdala'],
+          '2': ['ai', 'acc'],
+          '3': ['ai', 'acc', 'vens', 'rtpj', 'mpfc'],
+          '4': ['rtpj', 'mpfc'],
+          '5': ['vmpfc', 'hipp', 'ai'],
+          '6': ['hipp', 'mpfc', 'vmpfc', 'acc']
+        };
+
+        const activeList = specificNodeKey ? [specificNodeKey] : (stageNodeMap[String(stage)] || []);
+        setActiveNodes(activeList, stage >= 0 || Boolean(specificNodeKey));
+
+        structPills.forEach((pill) => {
+          if (pill.getAttribute('data-node') === specificNodeKey) {
+            pill.classList.add('ring-2', 'ring-slate-900');
+          } else {
+            pill.classList.remove('ring-2', 'ring-slate-900');
+          }
+        });
+      }
+
+      function setStage(stage, resetElapsed) {
+        currentStage = stage;
+        if (resetElapsed) {
+          stageElapsedMs = 0;
+          stageProgressBar.style.width = '0%';
+        }
+        renderStage(stage, null);
+      }
+
+      function inspectNode(key) {
+        stopPlayback();
+        const info = NODE_DATA[key];
+        if (!info) return;
+        inspectorCategory.textContent = info.category;
+        inspectorTitle.textContent = info.title;
+        inspectorDescription.textContent = info.description;
+        inspectorMechanism.textContent = info.mechanism;
+        inspectorCitations.textContent = info.citations;
+        currentStage = info.stage;
+        stageElapsedMs = 0;
+        stageProgressBar.style.width = '0%';
+        renderStage(info.stage, key);
+        updateParticles(0.45);
+      }
+
+      function spawnParticle(layer, pathId, color, ratio, subStart, subEnd, offset) {
+        const pathEl = document.getElementById(pathId);
+        if (!layer || !pathEl || typeof pathEl.getTotalLength !== 'function') return;
+        const len = pathEl.getTotalLength();
+        if (!len || len <= 0) return;
+
+        let t = 0;
+        if (typeof subStart === 'number' && typeof subEnd === 'number') {
+          t = Math.max(0, Math.min(1, (ratio - subStart) / (subEnd - subStart)));
+        } else {
+          const off = offset || 0;
+          t = Math.max(0, Math.min(1, (ratio + off) / (1 + Math.min(0, off))));
+        }
+
+        const pt = pathEl.getPointAtLength(t * len);
+
+        // Outer halo ring so the moving signal dot is crisp and unmistakable
+        const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        halo.setAttribute('cx', pt.x.toFixed(1));
+        halo.setAttribute('cy', pt.y.toFixed(1));
+        halo.setAttribute('r', '10');
+        halo.setAttribute('fill', color);
+        halo.setAttribute('opacity', '0.28');
+        layer.appendChild(halo);
+
+        // High-contrast signal dot
+        const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        dot.setAttribute('cx', pt.x.toFixed(1));
+        dot.setAttribute('cy', pt.y.toFixed(1));
+        dot.setAttribute('r', '6.2');
+        dot.setAttribute('fill', color);
+        dot.setAttribute('stroke', '#ffffff');
+        dot.setAttribute('stroke-width', '2.4');
+        layer.appendChild(dot);
+      }
+
+      function updateParticles(ratio) {
+        clearParticles();
+        if (currentStage < 0) return;
+
+        if (currentStage === 0) {
+          spawnParticle(stimParticleLayer, 'trackStimExt', '#4f46e5', ratio, null, null, 0);
+          spawnParticle(sagParticleLayer, 'trackSagExtAI', '#4f46e5', ratio, null, null, 0);
+          spawnParticle(latParticleLayer, 'trackLatExt1', '#4f46e5', ratio, null, null, 0);
+        } else if (currentStage === 1) {
+          spawnParticle(sagParticleLayer, 'trackSagExtAI', '#4f46e5', ratio, null, null, 0);
+          spawnParticle(sagParticleLayer, 'trackSagExtAmyg', '#4f46e5', ratio, null, null, -0.1);
+          spawnParticle(sagParticleLayer, 'trackSagAmygAI', '#0d9488', ratio, null, null, -0.22);
+          spawnParticle(latParticleLayer, 'trackLatExt1', '#4f46e5', ratio, null, null, 0);
+          spawnParticle(latParticleLayer, 'trackLatExt2', '#4f46e5', ratio, null, null, -0.14);
+        } else if (currentStage === 2) {
+          spawnParticle(sagParticleLayer, 'trackSagAI_ACC', '#0284c7', ratio, null, null, -0.15);
+          spawnParticle(latParticleLayer, 'trackLatAI_ACC', '#0284c7', ratio, null, null, -0.15);
+        } else if (currentStage === 3) {
+          if (ratio < 0.50) {
+            stageBadge.textContent = 'Stage 3 of 6: Sub-Phase 3A (AI -> rTPJ First)';
+            setActiveNodes(['ai', 'vens', 'rtpj'], true);
+            spawnParticle(sagParticleLayer, 'trackSagVEN_rTPJ', '#f43f5e', ratio, 0, 0.50, 0);
+            spawnParticle(latParticleLayer, 'trackLatVEN_rTPJ', '#f43f5e', ratio, 0, 0.50, 0);
+          } else {
+            stageBadge.textContent = 'Stage 3 of 6: Sub-Phase 3B (ACC -> mPFC Second)';
+            setActiveNodes(['acc', 'vens', 'mpfc'], true);
+            spawnParticle(sagParticleLayer, 'trackSagVEN_mPFC', '#e11d48', ratio, 0.50, 1.0, 0);
+            spawnParticle(latParticleLayer, 'trackLatVEN_mPFC', '#e11d48', ratio, 0.50, 1.0, 0);
+          }
+        } else if (currentStage === 4) {
+          if (ratio < 0.35) {
+            stageBadge.textContent = 'Stage 4 of 6: Sub-Phase 4A (rTPJ & mPFC Context First)';
+            setActiveNodes(['rtpj', 'mpfc'], true);
+            spawnParticle(latParticleLayer, 'trackLat_rTPJ_mPFC', '#4f46e5', ratio, 0, 0.35, 0);
+            spawnParticle(sagParticleLayer, 'trackSag_mPFC_vmPFC', '#7c3aed', 0.05, null, null, 0);
+          } else if (ratio < 0.70) {
+            stageBadge.textContent = 'Stage 4 of 6: Sub-Phase 4B (mPFC -> vmPFC)';
+            setActiveNodes(['mpfc', 'vmpfc'], true);
+            spawnParticle(sagParticleLayer, 'trackSag_mPFC_vmPFC', '#7c3aed', ratio, 0.35, 0.70, 0);
+            spawnParticle(latParticleLayer, 'trackLat_mPFC_vmPFC', '#7c3aed', ratio, 0.35, 0.70, 0);
+          } else {
+            stageBadge.textContent = 'Stage 4 of 6: Sub-Phase 4C (vmPFC Valuation)';
+            setActiveNodes(['vmpfc'], true);
+            spawnParticle(sagParticleLayer, 'trackSag_vmPFC_Sub', '#9333ea', ratio, 0.70, 1.0, 0);
+            spawnParticle(latParticleLayer, 'trackLat_mPFC_vmPFC', '#9333ea', 1.0, null, null, 0);
+          }
+        } else if (currentStage === 5) {
+          if (ratio < 0.60) {
+            spawnParticle(sagParticleLayer, 'trackSag_vmPFC_HIPP', '#059669', ratio, 0, 0.60, 0);
+            spawnParticle(latParticleLayer, 'trackLat_vmPFC_HIPP', '#059669', ratio, 0, 0.60, 0);
+          } else {
+            spawnParticle(sagParticleLayer, 'trackSag_HIPP_AI', '#059669', ratio, 0.60, 1.0, 0);
+            spawnParticle(latParticleLayer, 'trackLat_vmPFC_HIPP', '#059669', 1.0, null, null, 0);
+          }
+        } else if (currentStage === 6) {
+          if (ratio < 0.50) {
+            stageBadge.textContent = 'Stage 6 of 6: Sub-Phase 6A (HIPP → mPFC/vmPFC Comparator)';
+            setActiveNodes(['hipp', 'mpfc', 'vmpfc'], true);
+            spawnParticle(sagParticleLayer, 'trackSag_HIPP_mPFC', '#f59e0b', ratio, 0, 0.50, 0);
+            spawnParticle(sagParticleLayer, 'trackSag_HIPP_vmPFC_Cmp', '#f59e0b', ratio, 0, 0.50, -0.08);
+            spawnParticle(latParticleLayer, 'trackLat_HIPP_mPFC', '#f59e0b', ratio, 0, 0.50, 0);
+            spawnParticle(latParticleLayer, 'trackLat_HIPP_vmPFC_Cmp', '#f59e0b', ratio, 0, 0.50, -0.08);
+          } else {
+            stageBadge.textContent = 'Stage 6 of 6: Sub-Phase 6B (ACC → Autonomic + Premotor Action)';
+            setActiveNodes(['mpfc', 'vmpfc', 'acc'], true);
+            spawnParticle(sagParticleLayer, 'trackSag_Action_ACC', '#ea580c', ratio, 0.50, 0.72, 0);
+            spawnParticle(sagParticleLayer, 'trackSag_ACC_Autonomic', '#ea580c', ratio, 0.72, 1.0, 0);
+            spawnParticle(sagParticleLayer, 'trackSag_ACC_Premotor', '#ea580c', ratio, 0.72, 1.0, 0);
+            spawnParticle(latParticleLayer, 'trackLat_mPFC_ACC_Out', '#ea580c', ratio, 0.50, 0.72, 0);
+            spawnParticle(latParticleLayer, 'trackLat_ACC_Autonomic', '#ea580c', ratio, 0.72, 1.0, 0);
+            spawnParticle(latParticleLayer, 'trackLat_ACC_Premotor', '#ea580c', ratio, 0.72, 1.0, 0);
+          }
+        }
+      }
+
+      function tick(timestamp) {
+        if (!isPlaying) return;
+        if (lastTimestamp === null) lastTimestamp = timestamp;
+        const dt = timestamp - lastTimestamp;
+        lastTimestamp = timestamp;
+
+        stageElapsedMs += dt;
+        if (stageElapsedMs >= stageDurationMs) {
+          if (currentStage < 6) {
+            setStage(currentStage + 1, true);
+          } else {
+            setStage(0, true);
+          }
+        }
+
+        const ratio = Math.min(1, stageElapsedMs / stageDurationMs);
+        stageProgressBar.style.width = `${(ratio * 100).toFixed(1)}%`;
+        updateParticles(ratio);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function startPlayback() {
+        if (isPlaying) return;
+        isPlaying = true;
+        playIcon.innerHTML = '&#10074;&#10074;';
+        playLabel.textContent = 'Pause';
+        if (currentStage < 0) {
+          setStage(0, true);
+        }
+        lastTimestamp = null;
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopPlayback() {
+        isPlaying = false;
+        playIcon.innerHTML = '&#9654;';
+        playLabel.textContent = 'Play Brain Schematic B';
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        lastTimestamp = null;
+        if (currentStage >= 0) {
+          const ratio = stageDurationMs > 0 ? Math.min(1, stageElapsedMs / stageDurationMs) : 0.45;
+          updateParticles(ratio > 0.02 ? ratio : 0.45);
+        } else {
+          clearParticles();
+        }
+      }
+
+      function setSpeed(key) {
+        const activeCls = 'px-2 py-1 rounded-md text-[11px] font-extrabold bg-amber-400 text-slate-950';
+        const idleCls = 'px-2 py-1 rounded-md text-[11px] font-semibold text-slate-700 hover:bg-slate-100';
+        btnSpeed01.className = key === '0.1' ? activeCls : idleCls;
+        btnSpeed025.className = key === '0.25' ? activeCls : idleCls;
+        btnSpeed05.className = key === '0.5' ? activeCls : idleCls;
+        btnSpeed1.className = key === '1' ? activeCls : idleCls;
+
+        const r = stageDurationMs > 0 ? stageElapsedMs / stageDurationMs : 0;
+        let dashMultiplier = 5;
+        if (key === '0.1') {
+          stageDurationMs = 23000;
+          dashMultiplier = 5;
+        } else if (key === '0.25') {
+          stageDurationMs = 9200;
+          dashMultiplier = 2;
+        } else if (key === '0.5') {
+          stageDurationMs = 4600;
+          dashMultiplier = 1;
+        } else {
+          stageDurationMs = 2300;
+          dashMultiplier = 0.5;
+        }
+        stageElapsedMs = r * stageDurationMs;
+
+        document.querySelectorAll('.pathway-flow').forEach((el) => {
+          if (el.classList.contains('fast-ven')) {
+            el.style.animationDuration = `${(1.25 * dashMultiplier).toFixed(2)}s`;
+          } else {
+            el.style.animationDuration = `${(2.6 * dashMultiplier).toFixed(2)}s`;
+          }
+        });
+      }
+
+      btnPlayPause.addEventListener('click', () => {
+        if (isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      btnPrev.addEventListener('click', () => {
+        stopPlayback();
+        const prev = currentStage <= 0 ? 6 : currentStage - 1;
+        setStage(prev, true);
+        updateParticles(0.45);
+      });
+
+      btnNext.addEventListener('click', () => {
+        stopPlayback();
+        const next = currentStage < 0 || currentStage >= 6 ? 0 : currentStage + 1;
+        setStage(next, true);
+        updateParticles(0.45);
+      });
+
+      btnReset.addEventListener('click', () => {
+        stopPlayback();
+        setStage(-1, true);
+        clearParticles();
+      });
+
+      btnSpeed01.addEventListener('click', () => setSpeed('0.1'));
+      btnSpeed025.addEventListener('click', () => setSpeed('0.25'));
+      btnSpeed05.addEventListener('click', () => setSpeed('0.5'));
+      btnSpeed1.addEventListener('click', () => setSpeed('1'));
+
+      flowPills.forEach((pill) => {
+        pill.style.cursor = 'pointer';
+        pill.addEventListener('click', () => {
+          stopPlayback();
+          setStage(Number(pill.getAttribute('data-flow-pill')), true);
+          updateParticles(0.45);
+        });
+      });
+
+      stageCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          stopPlayback();
+          setStage(Number(card.getAttribute('data-stage')), true);
+          updateParticles(0.45);
+        });
+      });
+
+      brainNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          inspectNode(node.getAttribute('data-node'));
+        });
+      });
+
+      structPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          inspectNode(pill.getAttribute('data-node'));
+        });
+      });
+
+      // Start at Stage 0 with the moving signal dot active right away
+      setStage(0, true);
+      startPlayback();
+    })();
+  </script>
+</body>
+</html>
